@@ -7,6 +7,14 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>توفي | مساحة صداقة خاصة</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="توفي | مساحة صداقة خاصة" />
+  <meta property="og:description" content="مساحة صداقة خاصة 💛 افتح اللينك وشوف." />
+  <meta property="og:url" content="https://honda299-ai.github.io/emy/" />
+  <meta property="og:image" content="https://honda299-ai.github.io/emy/633353320_122159746688892020_5094424994701603299_n.jpg" />
+  <meta property="og:image:width" content="1080" />
+  <meta property="og:image:height" content="1080" />
+  <meta name="twitter:card" content="summary_large_image" />
 
   <!-- خطوط عربية عصرية (Cairo & Tajawal) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -777,6 +785,38 @@
               </div>
             </div>
 
+            <!-- كتابة منشور جديد (نص + صورة) -->
+            <div id="fbPostComposer" class="fb-card p-3 space-y-2.5">
+              <div class="flex items-start gap-2">
+                <img src="633353320_122159746688892020_5094424994701603299_n.jpg" alt="توفيقيه" class="w-9 h-9 rounded-full object-cover object-top shrink-0" />
+                <textarea
+                  id="fbPostText"
+                  rows="3"
+                  placeholder="بماذا تفكرين يا توفيقيه؟"
+                  class="w-full bg-fbSecondary text-fbText placeholder-fbSubText text-xs rounded-2xl px-3 py-2 focus:outline-none focus:ring-1 focus:ring-fbBlue resize-none leading-relaxed"
+                ></textarea>
+              </div>
+              <div id="fbPostPreviewWrap" class="hidden relative">
+                <img id="fbPostPreview" alt="" class="w-full max-h-64 object-cover rounded-xl" />
+                <button type="button" onclick="clearFbPostImage()" class="absolute top-2 left-2 w-7 h-7 rounded-full bg-black/70 text-white text-sm flex items-center justify-center" aria-label="إزالة الصورة">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-fbDivider">
+                <button type="button" onclick="document.getElementById('fbPostImage').click()" class="flex items-center gap-1.5 text-xs font-bold text-fbSubText hover:bg-fbSecondary/60 rounded-lg px-2.5 py-1.5 transition">
+                  <i class="fa-solid fa-image text-emerald-400 text-sm"></i>
+                  <span>صورة</span>
+                </button>
+                <input type="file" id="fbPostImage" accept="image/*" class="hidden" onchange="pickFbPostImage(event)" />
+                <button id="fbPostBtn" type="button" onclick="publishFbPost()" class="px-5 py-1.5 rounded-lg bg-fbBlue hover:bg-fbBlueHover text-white font-bold text-xs transition active:scale-95">
+                  نشر
+                </button>
+              </div>
+            </div>
+
+            <!-- المنشورات الجديدة -->
+            <div id="fbPostsFeed" class="space-y-3"></div>
+
             <!-- منشور مثبت في فيسبوك -->
             <article class="fb-card p-3.5 space-y-3">
               <div class="flex items-center justify-between">
@@ -914,6 +954,7 @@
       orderBy,
       doc,
       setDoc,
+      deleteDoc,
       increment,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -974,6 +1015,7 @@
     }
 
     function listenToCloudData() {
+      listenPosts();
       const q = query(collection(db, "tofy_messages"), orderBy("createdAt", "desc"));
       onSnapshot(
         q,
@@ -1011,6 +1053,7 @@
     }
 
     function loadLocalData() {
+      loadLocalPosts();
       cachedMessages = JSON.parse(localStorage.getItem("tofy_local_msgs") || "[]");
       const prayers = parseInt(localStorage.getItem("tofy_local_prayers") || "0", 10);
       syncPrayerDisplays(prayers);
@@ -1088,6 +1131,188 @@
         btn.disabled = false;
       }
     };
+
+    /* ===== منشورات على شكل فيسبوك (نص + صورة) ===== */
+    let cachedPosts = [];
+    let pendingPostImage = null;
+
+    function savePostsLocal() {
+      try {
+        localStorage.setItem("tofy_local_posts", JSON.stringify(cachedPosts));
+      } catch (_) {
+        showToast("المساحة المحلية ممتلئة، جربي صورة أصغر");
+      }
+    }
+
+    function loadLocalPosts() {
+      try {
+        cachedPosts = JSON.parse(localStorage.getItem("tofy_local_posts") || "[]");
+      } catch (_) {
+        cachedPosts = [];
+      }
+      renderPosts();
+    }
+
+    function listenPosts() {
+      const q = query(collection(db, "tofy_posts"), orderBy("createdAt", "desc"));
+      onSnapshot(
+        q,
+        (snapshot) => {
+          cachedPosts = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+          renderPosts();
+        },
+        (error) => {
+          console.error("Firestore posts listener error:", error);
+          loadLocalPosts();
+        }
+      );
+    }
+
+    function renderPosts() {
+      const feed = document.getElementById("fbPostsFeed");
+      if (!feed) return;
+      feed.innerHTML = "";
+      cachedPosts.forEach((p) => {
+        const art = document.createElement("article");
+        art.className = "fb-card p-3.5 space-y-3";
+        art.innerHTML = `
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <img src="633353320_122159746688892020_5094424994701603299_n.jpg" alt="" class="w-9 h-9 rounded-full object-cover object-top" />
+              <div>
+                <h4 class="font-bold text-xs text-fbText">توفيقيه الحديدي</h4>
+                <span class="text-[10px] text-fbSubText post-date"></span>
+              </div>
+            </div>
+            <button type="button" class="post-del w-7 h-7 rounded-full text-fbSubText hover:bg-fbSecondary/60 flex items-center justify-center" aria-label="حذف المنشور">
+              <i class="fa-solid fa-ellipsis"></i>
+            </button>
+          </div>
+          <p class="post-text text-xs text-fbText leading-relaxed whitespace-pre-wrap"></p>
+          <img class="post-img hidden w-full max-h-96 object-cover rounded-xl" alt="" />
+          <div class="flex items-center pt-2 border-t border-fbDivider text-xs text-fbSubText">
+            <button type="button" class="post-like flex items-center gap-1.5 font-bold py-1 px-2 rounded-lg hover:bg-fbSecondary/60 transition">
+              <i class="fa-solid fa-thumbs-up"></i><span>أعجبني</span>
+            </button>
+          </div>`;
+        art.querySelector(".post-date").textContent = p.dateStr || "";
+        const t = art.querySelector(".post-text");
+        if (p.text) t.textContent = p.text; else t.remove();
+        if (p.image) {
+          const im = art.querySelector(".post-img");
+          im.src = p.image;
+          im.classList.remove("hidden");
+        }
+        art.querySelector(".post-like").addEventListener("click", (e) => {
+          e.currentTarget.classList.toggle("text-fbBlue");
+        });
+        art.querySelector(".post-del").addEventListener("click", () => deleteFbPost(p.id));
+        feed.appendChild(art);
+      });
+    }
+
+    function compressImage(file, maxSide = 900, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          const r = Math.min(1, maxSide / Math.max(img.width, img.height));
+          const w = Math.round(img.width * r);
+          const h = Math.round(img.height * r);
+          const c = document.createElement("canvas");
+          c.width = w;
+          c.height = h;
+          c.getContext("2d").drawImage(img, 0, 0, w, h);
+          URL.revokeObjectURL(url);
+          let out = c.toDataURL("image/jpeg", quality);
+          if (out.length > 900000) out = c.toDataURL("image/jpeg", 0.5);
+          resolve(out);
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("bad image")); };
+        img.src = url;
+      });
+    }
+
+    window.pickFbPostImage = async function (e) {
+      const file = e.target.files && e.target.files[0];
+      e.target.value = "";
+      if (!file) return;
+      try {
+        pendingPostImage = await compressImage(file);
+        document.getElementById("fbPostPreview").src = pendingPostImage;
+        document.getElementById("fbPostPreviewWrap").classList.remove("hidden");
+      } catch (_) {
+        showToast("تعذر قراءة الصورة");
+      }
+    };
+
+    window.clearFbPostImage = function () {
+      pendingPostImage = null;
+      document.getElementById("fbPostPreview").removeAttribute("src");
+      document.getElementById("fbPostPreviewWrap").classList.add("hidden");
+    };
+
+    window.publishFbPost = async function () {
+      const input = document.getElementById("fbPostText");
+      const text = input.value.trim();
+      if (!text && !pendingPostImage) {
+        showToast("اكتبي شيئاً أو أضيفي صورة");
+        return;
+      }
+      const btn = document.getElementById("fbPostBtn");
+      btn.disabled = true;
+      const post = {
+        text,
+        image: pendingPostImage || "",
+        dateStr: new Date().toLocaleDateString("ar-EG", {
+          year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit"
+        })
+      };
+      try {
+        if (useCloud && db && navigator.onLine) {
+          await addDoc(collection(db, "tofy_posts"), { ...post, createdAt: serverTimestamp() });
+        } else {
+          cachedPosts.unshift({ id: Date.now().toString(), ...post });
+          savePostsLocal();
+          renderPosts();
+        }
+        input.value = "";
+        clearFbPostImage();
+        showToast("تم النشر");
+      } catch (err) {
+        console.error("Post error:", err);
+        cachedPosts.unshift({ id: Date.now().toString(), ...post });
+        savePostsLocal();
+        renderPosts();
+        input.value = "";
+        clearFbPostImage();
+        showToast("تم النشر محلياً على هذا الجهاز فقط");
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    async function deleteFbPost(id) {
+      const pin = prompt("اكتبي الرقم السري لحذف المنشور");
+      if (pin === null) return;
+      if (pin !== SECRET_PIN) {
+        showToast("الرقم السري غير صحيح");
+        return;
+      }
+      try {
+        if (useCloud && db && !/^\d{13}$/.test(String(id))) {
+          await deleteDoc(doc(db, "tofy_posts", id));
+        } else {
+          cachedPosts = cachedPosts.filter(p => p.id !== id);
+          savePostsLocal();
+          renderPosts();
+        }
+        showToast("تم حذف المنشور");
+      } catch (err) {
+        console.error("Delete error:", err);
+        showToast("تعذر الحذف");
+      }
+    }
 
     window.sendFromFbQuick = async function () {
       const input = document.getElementById("fbQuickMsgInput");
