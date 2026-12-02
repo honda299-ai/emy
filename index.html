@@ -955,6 +955,7 @@
       doc,
       setDoc,
       deleteDoc,
+      updateDoc,
       increment,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -1190,9 +1191,14 @@
           </div>
           <p class="post-text text-xs text-fbText leading-relaxed whitespace-pre-wrap"></p>
           <img class="post-img hidden w-full max-h-96 object-cover rounded-xl" alt="" />
-          <div class="flex items-center pt-2 border-t border-fbDivider text-xs text-fbSubText">
-            <button type="button" class="post-like flex items-center gap-1.5 font-bold py-1 px-2 rounded-lg hover:bg-fbSecondary/60 transition">
-              <i class="fa-solid fa-thumbs-up"></i><span>أعجبني</span>
+          <div class="post-summary hidden items-center gap-1 text-[11px] text-fbSubText"></div>
+          <div class="flex items-center justify-between pt-2 border-t border-fbDivider text-xs text-fbSubText">
+            <div class="relative">
+              <div class="post-picker hidden absolute bottom-full right-0 mb-2 flex gap-1 bg-fbCard border border-fbDivider rounded-full px-2 py-1 shadow-2xl z-20"></div>
+              <button type="button" class="post-react flex items-center gap-1.5 font-bold py-1 px-3 rounded-lg hover:bg-fbSecondary/60 transition"></button>
+            </div>
+            <button type="button" class="post-share flex items-center gap-1.5 font-bold py-1 px-3 rounded-lg hover:bg-fbSecondary/60 transition">
+              <i class="fa-solid fa-share"></i><span>مشاركة</span>
             </button>
           </div>`;
         art.querySelector(".post-date").textContent = p.dateStr || "";
@@ -1203,12 +1209,137 @@
           im.src = p.image;
           im.classList.remove("hidden");
         }
-        art.querySelector(".post-like").addEventListener("click", (e) => {
-          e.currentTarget.classList.toggle("text-fbBlue");
-        });
+        wireReactions(art, p);
         art.querySelector(".post-del").addEventListener("click", () => deleteFbPost(p.id));
         feed.appendChild(art);
       });
+    }
+
+    /* ===== التفاعلات والمشاركة ===== */
+    const REACTIONS = [
+      { k: "like", e: "👍", l: "أعجبني" },
+      { k: "love", e: "❤️", l: "أحببته" },
+      { k: "haha", e: "😂", l: "هاها" },
+      { k: "wow", e: "😮", l: "واو" },
+      { k: "sad", e: "😢", l: "أحزنني" },
+      { k: "angry", e: "😡", l: "أغضبني" }
+    ];
+
+    function getMyReactions() {
+      try { return JSON.parse(localStorage.getItem("tofy_my_reactions") || "{}"); } catch (_) { return {}; }
+    }
+
+    function setMyReaction(id, key) {
+      const m = getMyReactions();
+      if (key) m[id] = key; else delete m[id];
+      try { localStorage.setItem("tofy_my_reactions", JSON.stringify(m)); } catch (_) {}
+    }
+
+    function wireReactions(art, p) {
+      const mine = getMyReactions()[p.id];
+      const counts = p.reactions || {};
+      const total = REACTIONS.reduce((a, r) => a + Math.max(0, counts[r.k] || 0), 0);
+
+      const sum = art.querySelector(".post-summary");
+      if (total > 0) {
+        REACTIONS.filter(r => (counts[r.k] || 0) > 0)
+          .sort((a, b) => counts[b.k] - counts[a.k])
+          .slice(0, 3)
+          .forEach(r => {
+            const sp = document.createElement("span");
+            sp.textContent = r.e;
+            sum.appendChild(sp);
+          });
+        const n = document.createElement("span");
+        n.className = "mr-1";
+        n.textContent = String(total);
+        sum.appendChild(n);
+        sum.classList.remove("hidden");
+      }
+
+      const btn = art.querySelector(".post-react");
+      const cur = REACTIONS.find(r => r.k === mine);
+      const ic = document.createElement("span");
+      ic.textContent = cur ? cur.e : "👍";
+      const lb = document.createElement("span");
+      lb.textContent = cur ? cur.l : "تفاعل";
+      btn.append(ic, lb);
+      if (cur) btn.classList.add("text-fbBlue");
+
+      const picker = art.querySelector(".post-picker");
+      REACTIONS.forEach(r => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = r.e;
+        b.title = r.l;
+        b.className = "text-xl px-1 hover:scale-125 transition";
+        b.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          picker.classList.add("hidden");
+          reactToPost(p, r.k);
+        });
+        picker.appendChild(b);
+      });
+
+      btn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        document.querySelectorAll(".post-picker").forEach(x => { if (x !== picker) x.classList.add("hidden"); });
+        picker.classList.toggle("hidden");
+      });
+
+      art.querySelector(".post-share").addEventListener("click", () => sharePost(p));
+    }
+
+    document.addEventListener("click", () => {
+      document.querySelectorAll(".post-picker").forEach(x => x.classList.add("hidden"));
+    });
+
+    async function reactToPost(p, key) {
+      const prev = getMyReactions()[p.id];
+      const next = prev === key ? null : key;
+      const delta = {};
+      if (prev) delta[prev] = (delta[prev] || 0) - 1;
+      if (next) delta[next] = (delta[next] || 0) + 1;
+      setMyReaction(p.id, next);
+      try {
+        if (useCloud && db && !/^\d{13}$/.test(String(p.id))) {
+          const upd = {};
+          Object.keys(delta).forEach(k => { upd["reactions." + k] = increment(delta[k]); });
+          await updateDoc(doc(db, "tofy_posts", p.id), upd);
+        } else {
+          const t = cachedPosts.find(x => x.id === p.id);
+          if (t) {
+            t.reactions = t.reactions || {};
+            Object.keys(delta).forEach(k => { t.reactions[k] = Math.max(0, (t.reactions[k] || 0) + delta[k]); });
+          }
+          savePostsLocal();
+          renderPosts();
+        }
+      } catch (err) {
+        console.error("Reaction error:", err);
+        setMyReaction(p.id, prev || null);
+        showToast("تعذر حفظ التفاعل");
+        renderPosts();
+      }
+    }
+
+    async function sharePost(p) {
+      const url = location.origin + location.pathname;
+      const text = (p.text || "").slice(0, 120);
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: "توفيقيه الحديدي", text, url });
+          return;
+        }
+      } catch (e) {
+        if (e && e.name === "AbortError") return;
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast("تم نسخ الرابط");
+      } catch (_) {
+        prompt("انسخي الرابط من هنا", url);
+      }
     }
 
     function compressImage(file, maxSide = 900, quality = 0.72) {
