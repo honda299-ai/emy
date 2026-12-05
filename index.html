@@ -66,6 +66,7 @@
       overflow-x: hidden;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
+      scroll-behavior: smooth;
     }
 
     body {
@@ -73,9 +74,6 @@
       max-width: 100%;
       overflow-x: clip;
       overflow-y: visible;
-    }
-
-    body {
       font-family: 'Cairo', 'Tajawal', sans-serif;
       background-color: #0A0A0A;
       color: #F4F4F5;
@@ -107,11 +105,31 @@
       border: 1px solid rgba(255, 255, 255, 0.06);
       border-radius: 22px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-      transition: border-color 0.3s ease, transform 0.25s ease;
+      transition: border-color 0.25s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
     }
 
     .glass-card:hover {
       border-color: rgba(255, 107, 0, 0.28);
+    }
+
+    .trait-card:active {
+      transform: scale(0.985);
+    }
+
+    .trait-detail-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      opacity: 0;
+    }
+
+    .trait-card.is-open .trait-detail-wrap {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .trait-detail-inner {
+      overflow: hidden;
     }
 
     .avatar-glow {
@@ -213,13 +231,13 @@
     }
 
     .tab-view {
-      animation: fadeSlideUp 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     @keyframes fadeSlideUp {
       from {
         opacity: 0;
-        transform: translateY(10px);
+        transform: translateY(8px);
       }
       to {
         opacity: 1;
@@ -229,10 +247,22 @@
 
     @keyframes softPulse {
       0%, 100% { box-shadow: 0 0 0 0 rgba(255, 107, 0, 0.45); }
-      50% { box-shadow: 0 0 0 14px rgba(255, 107, 0, 0); }
+      50% { box-shadow: 0 0 0 12px rgba(255, 107, 0, 0); }
     }
     .prayer-pulse {
       animation: softPulse 2.4s infinite;
+    }
+
+    @keyframes pinShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    .pin-shake {
+      animation: pinShake 0.35s ease;
+      border-color: #ef4444 !important;
     }
 
     @keyframes eqBar {
@@ -260,44 +290,27 @@
       }
     }
 
-    @keyframes splashProgressFill {
-      0% { width: 0%; }
-      35% { width: 45%; }
-      75% { width: 82%; }
-      100% { width: 100%; }
-    }
-
-    @keyframes dotBounce {
-      0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
-      40% { transform: scale(1.1); opacity: 1; }
-    }
-
     .splash-avatar-ring {
       animation: splashRingPulse 2s infinite ease-in-out;
     }
 
-    .splash-progress-bar {
-      animation: splashProgressFill 2.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    /* نبضة هادية للصورة بدل التنطيط المستمر المشتت */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-4px) scale(1.02); }
     }
-
-    .splash-dot:nth-child(1) { animation: dotBounce 1.2s infinite ease-in-out 0s; }
-    .splash-dot:nth-child(2) { animation: dotBounce 1.2s infinite ease-in-out 0.2s; }
-    .splash-dot:nth-child(3) { animation: dotBounce 1.2s infinite ease-in-out 0.4s; }
-
-    /* صورة بتتنطط (مع مط وضغط خفيف) */
-    @keyframes picBounce {
-      0%, 100% { transform: translateY(0) scale(1.04, 0.94); animation-timing-function: cubic-bezier(0.25, 0.8, 0.4, 1); }
-      18%      { transform: translateY(0) scale(0.94, 1.06); }
-      50%      { transform: translateY(-14px) scale(1, 1); animation-timing-function: cubic-bezier(0.6, 0, 0.75, 0.2); }
-      82%      { transform: translateY(0) scale(1, 1); }
-    }
-    .bounce-pic {
-      transform-origin: 50% 100%;
-      animation: picBounce 1.1s infinite;
+    .soft-float-pic {
+      animation: gentleFloat 3.4s ease-in-out infinite;
       will-change: transform;
     }
+
     @media (prefers-reduced-motion: reduce) {
-      .bounce-pic { animation: none; }
+      .soft-float-pic, .prayer-pulse, .splash-avatar-ring, .tab-view {
+        animation: none !important;
+      }
+      .trait-detail-wrap, .glass-card, .nav-btn {
+        transition: none !important;
+      }
     }
 
     ::-webkit-scrollbar { width: 5px; }
@@ -308,15 +321,15 @@
 </head>
 <body class="min-h-screen selection:bg-neonOrange selection:text-matteBlack">
 
-  <!-- ==================== شاشة التحميل الترحيبية (Splash Screen) ==================== -->
+  <!-- ==================== شاشة التحميل التفاعلية (Splash Screen) ==================== -->
   <div
     id="splashScreen"
-    class="fixed inset-0 z-[100] h-[100dvh] w-full bg-matteBlack flex flex-col items-center justify-center px-6 text-center transition-all duration-700 ease-out"
+    style="position: fixed; inset: 0; z-index: 9999; width: 100%; height: 100dvh; background: #0A0A0A; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.5rem; text-align: center; transition: opacity 0.45s ease, transform 0.45s ease; overflow: hidden;"
   >
-    <div class="absolute w-72 h-72 bg-neonOrange/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div style="position: absolute; width: 18rem; height: 18rem; background: rgba(255, 107, 0, 0.1); border-radius: 9999px; filter: blur(48px); pointer-events: none;"></div>
 
-    <div class="relative z-10 flex flex-col items-center max-w-[340px] w-full">
-      <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden bg-surfaceDark splash-avatar-ring mb-6">
+    <div style="position: relative; z-index: 10; display: flex; flex-direction: column; align-items: center; max-width: 340px; width: 100%;">
+      <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden bg-surfaceDark splash-avatar-ring mb-5">
         <img
           src="633353320_122159746688892020_5094424994701603299_n.jpg"
           alt="توفي"
@@ -326,18 +339,25 @@
         <div class="hidden w-full h-full flex items-center justify-center text-4xl font-extrabold text-neonOrange">ت</div>
       </div>
 
-      <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-wide mb-3">
+      <h2 id="splashHeadline" class="text-xl sm:text-2xl font-extrabold text-white tracking-wide mb-2">
         استني يا ست بفتح البرنامج
       </h2>
 
-      <div class="flex items-center justify-center gap-1.5 mb-5">
-        <span class="splash-dot w-2 h-2 rounded-full bg-neonOrange"></span>
-        <span class="splash-dot w-2 h-2 rounded-full bg-neonOrange"></span>
-        <span class="splash-dot w-2 h-2 rounded-full bg-neonOrange"></span>
-      </div>
+      <p id="splashSubtext" class="text-xs text-neutral-400 mb-6">
+        لو شاطرة امسكي الزرار وافتحيه 😉
+      </p>
 
-      <div class="w-48 h-1.5 bg-surfaceDark rounded-full overflow-hidden border border-white/5 p-[1px]">
-        <div class="splash-progress-bar h-full bg-gradient-to-l from-neonOrange to-orangeGlow rounded-full"></div>
+      <!-- منطقة حركة الزرار الهارب -->
+      <div id="runawayStage" class="relative w-full h-44 flex items-center justify-center">
+        <button
+          id="runawayBtn"
+          type="button"
+          onclick="window.handleRunawayClick && window.handleRunawayClick(event)"
+          style="transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;"
+          class="px-6 py-3 rounded-2xl bg-neonOrange hover:bg-orangeGlow text-matteBlack font-extrabold text-sm shadow-[0_10px_25px_rgba(255,107,0,0.4)] select-none active:scale-95 whitespace-nowrap cursor-pointer"
+        >
+          دوسي هنا عشان تفتحي 👀
+        </button>
       </div>
     </div>
   </div>
@@ -384,7 +404,7 @@
       <div class="glass-card p-5 text-center relative overflow-hidden">
         <div class="absolute -top-16 left-1/2 -translate-x-1/2 w-56 h-56 bg-neonOrange/10 rounded-full blur-3xl pointer-events-none"></div>
 
-        <div class="relative w-20 h-20 mx-auto mb-3.5 rounded-full avatar-glow overflow-hidden bg-surfaceDark bounce-pic">
+        <div class="relative w-20 h-20 mx-auto mb-3.5 rounded-full avatar-glow overflow-hidden bg-surfaceDark soft-float-pic">
           <img
             src="633353320_122159746688892020_5094424994701603299_n.jpg"
             alt="توفي"
@@ -472,7 +492,7 @@
         </div>
 
         <div class="grid grid-cols-1 gap-3">
-          <div onclick="toggleTraitCard(this)" class="glass-card p-4 cursor-pointer select-none">
+          <div onclick="toggleTraitCard(this)" class="glass-card trait-card p-4 cursor-pointer select-none">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-xl bg-neonOrange/15 border border-neonOrange/30 text-neonOrange flex items-center justify-center text-sm">
@@ -485,12 +505,16 @@
               </div>
               <i class="fa-solid fa-chevron-down text-xs text-neutral-500 transition-transform duration-300 chevron-icon"></i>
             </div>
-            <div class="trait-detail hidden mt-3 pt-3 border-t border-white/5 text-xs text-neutral-300 leading-relaxed">
-              جدعنتك مش كلام، دي مواقف بتبان في أصعب الأوقات. وجودك لوحده بيطمن أي حد إن في ضهره صاحبة بجد.
+            <div class="trait-detail-wrap">
+              <div class="trait-detail-inner">
+                <div class="mt-3 pt-3 border-t border-white/5 text-xs text-neutral-300 leading-relaxed">
+                  جدعنتك مش كلام، دي مواقف بتبان في أصعب الأوقات. وجودك لوحده بيطمن أي حد إن في ضهره صاحبة بجد.
+                </div>
+              </div>
             </div>
           </div>
 
-          <div onclick="toggleTraitCard(this)" class="glass-card p-4 cursor-pointer select-none">
+          <div onclick="toggleTraitCard(this)" class="glass-card trait-card p-4 cursor-pointer select-none">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-xl bg-neonOrange/15 border border-neonOrange/30 text-neonOrange flex items-center justify-center text-sm">
@@ -503,12 +527,16 @@
               </div>
               <i class="fa-solid fa-chevron-down text-xs text-neutral-500 transition-transform duration-300 chevron-icon"></i>
             </div>
-            <div class="trait-detail hidden mt-3 pt-3 border-t border-white/5 text-xs text-neutral-300 leading-relaxed">
-              مهما كان اليوم تقيل ومليان ضغط، كلمة واحدة أو هزار معاكي كفيل يقلب اليوم كله لضحك وراحة بال.
+            <div class="trait-detail-wrap">
+              <div class="trait-detail-inner">
+                <div class="mt-3 pt-3 border-t border-white/5 text-xs text-neutral-300 leading-relaxed">
+                  مهما كان اليوم تقيل ومليان ضغط، كلمة واحدة أو هزار معاكي كفيل يقلب اليوم كله لضحك وراحة بال.
+                </div>
+              </div>
             </div>
           </div>
 
-          <div onclick="toggleTraitCard(this)" class="glass-card p-4 cursor-pointer select-none">
+          <div onclick="toggleTraitCard(this)" class="glass-card trait-card p-4 cursor-pointer select-none">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-xl bg-neonOrange/15 border border-neonOrange/30 text-neonOrange flex items-center justify-center text-sm">
@@ -521,8 +549,12 @@
               </div>
               <i class="fa-solid fa-chevron-down text-xs text-neutral-500 transition-transform duration-300 chevron-icon"></i>
             </div>
-            <div class="trait-detail hidden mt-3 pt-3 border-t border-white/5 text-xs text-neutral-300 leading-relaxed">
-              مفيش منك اتنين يا توفي.. ربنا يحفظ قلبك النضيف ويديم بينا الصحوبية الحلوة دي طول العمر.
+            <div class="trait-detail-wrap">
+              <div class="trait-detail-inner">
+                <div class="mt-3 pt-3 border-t border-white/5 text-xs text-neutral-300 leading-relaxed">
+                  مفيش منك اتنين يا توفي.. ربنا يحفظ قلبك النضيف ويديم بينا الصحوبية الحلوة دي طول العمر.
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -627,7 +659,7 @@
               inputmode="numeric"
               maxlength="6"
               placeholder="••••"
-              class="w-full text-center tracking-[0.4em] bg-matteBlack text-white font-bold rounded-xl py-2.5 px-3 border border-white/10 focus:outline-none focus:border-neonOrange"
+              class="w-full text-center tracking-[0.4em] bg-matteBlack text-white font-bold rounded-xl py-2.5 px-3 border border-white/10 focus:outline-none focus:border-neonOrange transition"
               onkeypress="if(event.key === 'Enter') unlockVault()"
             />
             <button onclick="unlockVault()" class="px-5 py-3 rounded-xl bg-neonOrange hover:bg-orangeGlow text-matteBlack font-extrabold text-xs shrink-0 transition active:scale-95">
@@ -654,78 +686,75 @@
     <section id="viewFb" class="tab-view hidden">
       <div class="fb-surface">
 
-        <!-- بار علوي صغير لوضع فيسبوك + زر عودة لقصتنا -->
-        <div class="bg-fbCard border-b border-fbDivider px-3 h-12 flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="w-7 h-7 rounded-full bg-fbBlue text-white flex items-center justify-center text-sm shrink-0">
-              <i class="fa-brands fa-facebook-f"></i>
-            </span>
-            <span class="text-xs font-extrabold text-fbText truncate">توفيقيه الحديدي • فيسبوك</span>
+        <!-- بار علوي لفيسبوك -->
+        <div class="bg-fbCard border-b border-fbDivider px-3.5 h-12 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <button onclick="switchScreen('home')" class="w-8 h-8 rounded-full hover:bg-fbSecondary text-fbText flex items-center justify-center transition active:scale-95" title="رجوع لقصتنا">
+              <i class="fa-solid fa-arrow-right text-sm"></i>
+            </button>
+            <span class="text-sm font-extrabold text-fbText truncate">توفيقيه الحديدي</span>
           </div>
 
-          <button onclick="switchScreen('home')" class="px-2.5 py-1 rounded-lg bg-fbSecondary hover:bg-fbHover text-[11px] font-bold text-fbText flex items-center gap-1.5 shrink-0 transition active:scale-95">
-            <i class="fa-solid fa-arrow-right text-[10px] text-neonOrange"></i>
-            <span>قصتنا</span>
-          </button>
+          <div class="flex items-center gap-1.5">
+            <button onclick="focusFbComposer()" class="w-8 h-8 rounded-full bg-fbSecondary hover:bg-fbHover text-fbText flex items-center justify-center text-xs transition active:scale-95" title="بحث أو رسالة">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+          </div>
         </div>
 
         <!-- صورة الغلاف -->
-        <div class="relative w-full bg-[#1C1D1E] border-b border-fbDivider flex items-center justify-center overflow-hidden">
+        <div class="relative w-full h-44 bg-[#1C1D1E] border-b border-fbDivider overflow-hidden">
           <img
             src="742787046_122179468958892020_3502255443426150124_n.jpg"
             alt="غلاف توفيقيه الحديدي"
-            class="w-full max-h-52 object-contain object-center block"
+            class="w-full h-full object-cover object-center block"
             onerror="this.style.display='none'; document.getElementById('fbCoverFallback').classList.remove('hidden');"
           />
-          <div id="fbCoverFallback" class="hidden w-full h-36 bg-gradient-to-b from-fbSecondary to-fbCard flex items-center justify-center text-fbSubText text-xs">
+          <div id="fbCoverFallback" class="hidden w-full h-full bg-gradient-to-b from-fbSecondary to-fbCard flex items-center justify-center text-fbSubText text-xs">
             صورة الغلاف
           </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent pointer-events-none"></div>
+          <span class="absolute bottom-2.5 left-3 px-2.5 py-1 rounded-md bg-black/60 backdrop-blur-sm text-white text-[11px] font-bold flex items-center gap-1.5">
+            <i class="fa-solid fa-camera text-[10px]"></i>
+            <span>الغلاف</span>
+          </span>
         </div>
 
-        <!-- رأس البروفايل -->
-        <div class="bg-fbCard px-3.5 pb-1 border-b border-fbDivider">
-          <div class="relative flex items-end justify-between -mt-12 mb-2.5">
-            <div class="relative w-24 h-24 rounded-full border-4 border-fbCard bg-fbSecondary overflow-hidden shrink-0 shadow-md bounce-pic">
+        <!-- رأس البروفايل المطابق لتصميم فيسبوك الحقيقي -->
+        <div class="bg-fbCard px-4 pb-1 border-b border-fbDivider">
+          <div class="relative flex items-end justify-between -mt-14 mb-2.5">
+            <div class="relative w-28 h-28 rounded-full border-4 border-fbCard bg-fbSecondary overflow-hidden shrink-0 shadow-lg">
               <img
                 src="633353320_122159746688892020_5094424994701603299_n.jpg"
                 alt="توفيقيه الحديدي"
                 class="w-full h-full object-cover object-top"
                 onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
               />
-              <div class="hidden w-full h-full flex items-center justify-center text-2xl font-extrabold text-fbBlue">ت</div>
+              <div class="hidden w-full h-full flex items-center justify-center text-3xl font-extrabold text-fbBlue">ت</div>
             </div>
 
-            <span class="absolute bottom-1 right-16 w-4 h-4 rounded-full bg-[#31A24C] border-[2.5px] border-fbCard" title="نشط الآن"></span>
-
-            <span class="text-[11px] bg-fbSecondary text-fbSubText px-2.5 py-1 rounded-full mb-1">
-              نسخة فيسبوك
-            </span>
+            <span class="absolute bottom-1.5 right-20 w-4 h-4 rounded-full bg-[#31A24C] border-[2.5px] border-fbCard" title="نشط الآن"></span>
           </div>
 
           <div class="space-y-1">
             <div class="flex items-center gap-1.5">
-              <h2 class="text-xl font-extrabold text-fbText leading-tight">توفيقيه الحديدي</h2>
-              <span class="w-4 h-4 rounded-full bg-fbBlue text-white text-[9px] flex items-center justify-center">
+              <h2 class="text-[22px] font-extrabold text-fbText leading-tight">توفيقيه الحديدي</h2>
+              <span class="w-4 h-4 rounded-full bg-fbBlue text-white text-[9px] flex items-center justify-center" title="حساب موثق">
                 <i class="fa-solid fa-check"></i>
               </span>
             </div>
 
-            <p class="text-xs font-bold text-fbSubText">
-              المتابعون <span class="text-fbText">6 آلاف</span> • يتابع <span class="text-fbText">363</span>
+            <p class="text-[13px] font-bold text-fbSubText">
+              <span class="text-fbText">6 آلاف</span> من المتابعين • يتابع <span class="text-fbText">363</span>
             </p>
 
-            <p class="text-[13px] text-fbText leading-relaxed pt-0.5">
+            <p class="text-[13.5px] text-fbText leading-relaxed pt-1">
               اكونت لمناقشة كل الأمور المعقدة وتقريبا ده اكونت بيضحك
             </p>
-
-            <div class="flex items-center gap-1.5 text-xs text-fbSubText pt-0.5">
-              <i class="fa-solid fa-circle-info"></i>
-              <span>منشئ محتوى رقمي</span>
-            </div>
           </div>
 
-          <!-- أزرار الإجراءات -->
-          <div class="flex items-center gap-2 mt-3.5 mb-2.5">
+          <!-- أزرار الإجراءات الأساسية في فيسبوك -->
+          <div class="flex items-center gap-2 mt-3.5 mb-3">
             <button onclick="focusFbComposer()" class="flex-1 h-9 rounded-lg bg-fbBlue hover:bg-fbBlueHover text-white font-bold text-xs flex items-center justify-center gap-1.5 transition active:scale-95">
               <i class="fa-brands fa-facebook-messenger text-sm"></i>
               <span>مراسلة</span>
@@ -736,20 +765,23 @@
               <span>الأصدقاء</span>
             </button>
 
-            <button onclick="switchFbInnerTab('vault')" class="w-9 h-9 rounded-lg bg-fbSecondary hover:bg-fbHover text-fbText flex items-center justify-center text-xs transition active:scale-95" title="الخزنة">
-              <i class="fa-solid fa-lock"></i>
+            <button onclick="switchFbInnerTab('vault')" class="w-9 h-9 rounded-lg bg-fbSecondary hover:bg-fbHover text-fbText flex items-center justify-center text-xs transition active:scale-95" title="المزيد / الخزنة">
+              <i class="fa-solid fa-ellipsis"></i>
             </button>
           </div>
 
           <!-- تبويبات فيسبوك الداخلية -->
-          <div class="flex items-center gap-1 border-t border-fbDivider pt-0.5 text-xs font-bold">
-            <button id="fbTabAll" onclick="switchFbInnerTab('all')" class="px-3 py-2 text-fbBlue border-b-[2.5px] border-fbBlue transition">
-              الكل
+          <div class="flex items-center gap-1 border-t border-fbDivider pt-0.5 text-[13px] font-bold">
+            <button id="fbTabAll" onclick="switchFbInnerTab('all')" class="px-3.5 py-2.5 text-fbBlue border-b-[2.5px] border-fbBlue transition">
+              المنشورات
             </button>
-            <button id="fbTabAbout" onclick="switchFbInnerTab('about')" class="px-3 py-2 text-fbSubText hover:bg-fbSecondary/50 rounded-t-lg border-b-[2.5px] border-transparent transition">
+            <button id="fbTabAbout" onclick="switchFbInnerTab('about')" class="px-3.5 py-2.5 text-fbSubText hover:bg-fbSecondary/50 rounded-t-lg border-b-[2.5px] border-transparent transition">
               حول
             </button>
-            <button id="fbTabVault" onclick="switchFbInnerTab('vault')" class="px-3 py-2 text-fbSubText hover:bg-fbSecondary/50 rounded-t-lg border-b-[2.5px] border-transparent transition">
+            <button id="fbTabPhotos" onclick="switchFbInnerTab('photos')" class="px-3.5 py-2.5 text-fbSubText hover:bg-fbSecondary/50 rounded-t-lg border-b-[2.5px] border-transparent transition">
+              الصور
+            </button>
+            <button id="fbTabVault" onclick="switchFbInnerTab('vault')" class="px-3.5 py-2.5 text-fbSubText hover:bg-fbSecondary/50 rounded-t-lg border-b-[2.5px] border-transparent transition">
               الخزنة
             </button>
           </div>
@@ -758,58 +790,39 @@
         <!-- محتوى تبويبات فيسبوك -->
         <div class="p-3 space-y-3">
 
-          <!-- تبويب الكل -->
+          <!-- تبويب المنشورات (الكل) -->
           <div id="fbInnerAll" class="space-y-3">
-            <!-- التفاصيل الشخصية -->
+            <!-- قسم التفاصيل (Intro Card مثل فيسبوك الحقيقي) -->
             <div class="fb-card p-3.5 space-y-2.5">
-              <h3 class="text-sm font-extrabold text-fbText">التفاصيل الشخصية</h3>
-              <ul class="space-y-2 text-xs text-fbText">
+              <h3 class="text-[15px] font-extrabold text-fbText">التفاصيل</h3>
+              <ul class="space-y-2.5 text-[13px] text-fbText">
                 <li class="flex items-center gap-2.5">
-                  <i class="fa-solid fa-briefcase text-fbSubText w-4 text-center"></i>
-                  <span>منشئ محتوى رقمي</span>
+                  <i class="fa-solid fa-circle-info text-fbSubText w-4 text-center"></i>
+                  <span><strong class="font-bold">الصفحة</strong> • منشئ محتوى رقمي</span>
                 </li>
                 <li class="flex items-center gap-2.5">
                   <i class="fa-solid fa-cake-candles text-fbSubText w-4 text-center"></i>
-                  <span>14 سبتمبر 2007</span>
+                  <span>تاريخ الميلاد <strong class="font-bold">14 سبتمبر 2007</strong></span>
                 </li>
                 <li class="flex items-center gap-2.5">
                   <i class="fa-solid fa-heart text-fbBlue w-4 text-center"></i>
-                  <span>بداية الصحوبية: <strong class="font-bold">14 سبتمبر 2026</strong></span>
+                  <span>بداية الصحوبية <strong class="font-bold">14 سبتمبر 2026</strong></span>
                 </li>
               </ul>
+              <button onclick="switchFbInnerTab('about')" class="w-full py-1.5 rounded-lg bg-fbSecondary hover:bg-fbHover text-fbText font-bold text-xs transition">
+                عرض معلومات "حول" الخاصة بـ توفيقيه
+              </button>
             </div>
 
-            <!-- صندوق إرسال رسالة سرية متصل بـ Firebase -->
-            <div id="fbQuickComposer" class="fb-card p-3 space-y-2.5">
-              <div class="flex items-start gap-2">
-                <img
-                  src="633353320_122159746688892020_5094424994701603299_n.jpg"
-                  alt="توفيقيه"
-                  class="w-8 h-8 rounded-full object-cover object-top shrink-0 mt-0.5"
-                />
-                <textarea
-                  id="fbQuickMsgInput"
-                  rows="2"
-                  placeholder="اكتب شيئاً إلى توفيقيه... (يتحفظ مباشرة في السحابة)"
-                  class="w-full bg-fbSecondary text-fbText placeholder-fbSubText text-xs rounded-2xl px-3 py-2 focus:outline-none focus:ring-1 focus:ring-fbBlue resize-none leading-relaxed"
-                ></textarea>
-              </div>
-              <div class="flex items-center justify-end">
-                <button onclick="sendFromFbQuick()" class="px-4 py-1.5 rounded-lg bg-fbBlue hover:bg-fbBlueHover text-white font-bold text-xs transition active:scale-95">
-                  إرسال سري
-                </button>
-              </div>
-            </div>
-
-            <!-- كتابة منشور جديد (نص + صورة) -->
+            <!-- شريط منشور جديد مثل فيسبوك -->
             <div id="fbPostComposer" class="fb-card p-3 space-y-2.5">
-              <div class="flex items-start gap-2">
+              <div class="flex items-start gap-2.5">
                 <img src="633353320_122159746688892020_5094424994701603299_n.jpg" alt="توفيقيه" class="w-9 h-9 rounded-full object-cover object-top shrink-0" />
                 <textarea
                   id="fbPostText"
-                  rows="3"
-                  placeholder="بماذا تفكرين يا توفيقيه؟"
-                  class="w-full bg-fbSecondary text-fbText placeholder-fbSubText text-xs rounded-2xl px-3 py-2 focus:outline-none focus:ring-1 focus:ring-fbBlue resize-none leading-relaxed"
+                  rows="2"
+                  placeholder="بم تفكرين يا توفيقيه؟"
+                  class="w-full bg-fbSecondary text-fbText placeholder-fbSubText text-xs rounded-2xl px-3.5 py-2.5 focus:outline-none focus:ring-1 focus:ring-fbBlue resize-none leading-relaxed"
                 ></textarea>
               </div>
               <div id="fbPostPreviewWrap" class="hidden relative">
@@ -820,12 +833,33 @@
               </div>
               <div class="flex items-center justify-between pt-2 border-t border-fbDivider">
                 <button type="button" onclick="document.getElementById('fbPostImage').click()" class="flex items-center gap-1.5 text-xs font-bold text-fbSubText hover:bg-fbSecondary/60 rounded-lg px-2.5 py-1.5 transition">
-                  <i class="fa-solid fa-image text-emerald-400 text-sm"></i>
-                  <span>صورة</span>
+                  <i class="fa-solid fa-images text-[#45BD62] text-sm"></i>
+                  <span>صورة/فيديو</span>
                 </button>
                 <input type="file" id="fbPostImage" accept="image/*" class="hidden" onchange="pickFbPostImage(event)" />
                 <button id="fbPostBtn" type="button" onclick="publishFbPost()" class="px-5 py-1.5 rounded-lg bg-fbBlue hover:bg-fbBlueHover text-white font-bold text-xs transition active:scale-95">
                   نشر
+                </button>
+              </div>
+            </div>
+
+            <!-- صندوق إرسال رسالة سرية متصل بـ Firebase -->
+            <div id="fbQuickComposer" class="fb-card p-3 space-y-2.5">
+              <div class="flex items-center gap-1.5 text-[11px] font-bold text-fbSubText px-1">
+                <i class="fa-brands fa-facebook-messenger text-fbBlue"></i>
+                <span>رسالة سريعة على الخاص (تتحفظ في الخزنة)</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <textarea
+                  id="fbQuickMsgInput"
+                  rows="2"
+                  placeholder="اكتبي رسالة سرية هنا..."
+                  class="w-full bg-fbSecondary text-fbText placeholder-fbSubText text-xs rounded-2xl px-3.5 py-2 focus:outline-none focus:ring-1 focus:ring-fbBlue resize-none leading-relaxed"
+                ></textarea>
+              </div>
+              <div class="flex items-center justify-end">
+                <button onclick="sendFromFbQuick()" class="px-4 py-1.5 rounded-lg bg-fbBlue hover:bg-fbBlueHover text-white font-bold text-xs transition active:scale-95">
+                  إرسال سري
                 </button>
               </div>
             </div>
@@ -836,55 +870,119 @@
             <!-- منشور مثبت في فيسبوك -->
             <article class="fb-card p-3.5 space-y-3">
               <div class="flex items-center justify-between">
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-2.5">
                   <img
                     src="633353320_122159746688892020_5094424994701603299_n.jpg"
                     alt="توفيقيه الحديدي"
                     class="w-9 h-9 rounded-full object-cover object-top"
                   />
                   <div>
-                    <h4 class="font-bold text-xs text-fbText">توفيقيه الحديدي</h4>
-                    <span class="text-[10px] text-fbSubText">منشور مثبت • 14 سبتمبر 2026</span>
+                    <div class="flex items-center gap-1">
+                      <h4 class="font-bold text-[13px] text-fbText">توفيقيه الحديدي</h4>
+                      <span class="w-3.5 h-3.5 rounded-full bg-fbBlue text-white text-[8px] flex items-center justify-center">
+                        <i class="fa-solid fa-check"></i>
+                      </span>
+                    </div>
+                    <div class="flex items-center gap-1 text-[11px] text-fbSubText">
+                      <i class="fa-solid fa-thumbtack text-[9px] text-fbBlue"></i>
+                      <span>منشور مثبت • 14 سبتمبر 2026 •</span>
+                      <i class="fa-solid fa-earth-americas text-[9px]"></i>
+                    </div>
                   </div>
                 </div>
               </div>
 
-              <p class="text-xs text-fbText leading-relaxed">
+              <p class="text-[13px] text-fbText leading-relaxed">
                 أول رسالة بدأت حكايتنا بجدعنة وهزار وفضلت ذكرى مميزة على طول 💙
               </p>
 
-              <div class="fb-chat-bubble p-3">
-                <p class="text-xs text-fbText leading-[1.8]">
+              <div class="fb-chat-bubble p-3.5">
+                <p class="text-[13px] text-fbText leading-[1.85]">
                   "هتواضع وابعتلك واقولك كل سنه وانتي طيبه يا نغشه وعموما معرفكيش بس بحب اهزر معاكي وفعلا مش تقليل منك والله بس مش عايز اعرف انتي مين عشان اقعد اوزاولك براحتي ف مبسوط ان بقولك كل سنه وانتي طيبه والله"
                 </p>
               </div>
 
-              <div class="flex items-center justify-between pt-2 border-t border-fbDivider text-xs text-fbSubText">
-                <button id="fbLikeBtn" onclick="toggleFbLike()" class="flex items-center gap-1.5 font-bold text-fbBlue py-1 px-2 rounded-lg hover:bg-fbSecondary/60 transition">
+              <!-- شريط ملخص التفاعلات -->
+              <div class="flex items-center justify-between text-[11px] text-fbSubText pt-1">
+                <div class="flex items-center gap-1">
+                  <span class="w-4 h-4 rounded-full bg-fbBlue text-white text-[9px] flex items-center justify-center"><i class="fa-solid fa-thumbs-up"></i></span>
+                  <span class="w-4 h-4 rounded-full bg-rose-500 text-white text-[9px] flex items-center justify-center -mr-1"><i class="fa-solid fa-heart"></i></span>
+                  <span id="fbLikeSummary" class="mr-1">6,000</span>
+                </div>
+                <span><span id="fbPrayerSummary">0</span> دعوة</span>
+              </div>
+
+              <!-- أزرار التفاعل السفلية (أعجبني / تعليق / مشاركة) -->
+              <div class="grid grid-cols-3 gap-1 pt-1.5 border-t border-fbDivider text-xs text-fbSubText">
+                <button id="fbLikeBtn" onclick="toggleFbLike()" class="flex items-center justify-center gap-1.5 font-bold text-fbBlue py-1.5 rounded-lg hover:bg-fbSecondary/60 transition">
                   <i class="fa-solid fa-thumbs-up"></i>
-                  <span>أعجبني (<span id="fbLikeNum">6,000</span>)</span>
+                  <span>أعجبني</span>
                 </button>
-                <button onclick="recordPrayer()" class="flex items-center gap-1.5 font-bold hover:text-fbBlue py-1 px-2 rounded-lg hover:bg-fbSecondary/60 transition">
+                <button onclick="recordPrayer()" class="flex items-center justify-center gap-1.5 font-bold hover:text-fbBlue py-1.5 rounded-lg hover:bg-fbSecondary/60 transition">
                   <i class="fa-solid fa-hands-praying"></i>
                   <span>دعوة (<span id="fbTabPrayerNum">0</span>)</span>
+                </button>
+                <button onclick="sharePinnedPost()" class="flex items-center justify-center gap-1.5 font-bold hover:text-fbText py-1.5 rounded-lg hover:bg-fbSecondary/60 transition">
+                  <i class="fa-solid fa-share"></i>
+                  <span>مشاركة</span>
                 </button>
               </div>
             </article>
           </div>
 
           <!-- تبويب حول -->
-          <div id="fbInnerAbout" class="hidden fb-card p-3.5 space-y-3 text-xs">
-            <h3 class="text-sm font-extrabold text-fbText border-b border-fbDivider pb-2">معلومات البروفايل</h3>
-            <p class="text-fbText"><strong class="text-fbSubText">الاسم:</strong> توفيقيه الحديدي</p>
-            <p class="text-fbText"><strong class="text-fbSubText">الميلاد:</strong> 14 سبتمبر 2007</p>
-            <p class="text-fbText"><strong class="text-fbSubText">الفئة:</strong> منشئ محتوى رقمي</p>
-            <p class="text-fbText"><strong class="text-fbSubText">النبذة:</strong> اكونت لمناقشة كل الأمور المعقدة وتقريبا ده اكونت بيضحك</p>
+          <div id="fbInnerAbout" class="hidden fb-card p-4 space-y-3.5 text-[13px]">
+            <h3 class="text-[15px] font-extrabold text-fbText border-b border-fbDivider pb-2">معلومات البروفايل</h3>
+            <div class="flex items-center gap-3 text-fbText">
+              <i class="fa-solid fa-user text-fbSubText w-4 text-center"></i>
+              <div>
+                <span class="text-[11px] text-fbSubText block">الاسم</span>
+                <strong>توفيقيه الحديدي</strong>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 text-fbText">
+              <i class="fa-solid fa-cake-candles text-fbSubText w-4 text-center"></i>
+              <div>
+                <span class="text-[11px] text-fbSubText block">تاريخ الميلاد</span>
+                <strong>14 سبتمبر 2007</strong>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 text-fbText">
+              <i class="fa-solid fa-briefcase text-fbSubText w-4 text-center"></i>
+              <div>
+                <span class="text-[11px] text-fbSubText block">الفئة</span>
+                <strong>منشئ محتوى رقمي</strong>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 text-fbText">
+              <i class="fa-solid fa-quote-right text-fbSubText w-4 text-center"></i>
+              <div>
+                <span class="text-[11px] text-fbSubText block">النبذة المختصرة</span>
+                <span>اكونت لمناقشة كل الأمور المعقدة وتقريبا ده اكونت بيضحك</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- تبويب الصور -->
+          <div id="fbInnerPhotos" class="hidden fb-card p-3.5 space-y-3">
+            <h3 class="text-[15px] font-extrabold text-fbText">الصور</h3>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="aspect-square rounded-xl overflow-hidden bg-fbSecondary">
+                <img src="633353320_122159746688892020_5094424994701603299_n.jpg" alt="صورة البروفايل" class="w-full h-full object-cover object-top" />
+              </div>
+              <div class="aspect-square rounded-xl overflow-hidden bg-fbSecondary">
+                <img src="742787046_122179468958892020_3502255443426150124_n.jpg" alt="صورة الغلاف" class="w-full h-full object-cover object-center" />
+              </div>
+            </div>
           </div>
 
           <!-- تبويب الخزنة السريعة -->
-          <div id="fbInnerVault" class="hidden fb-card p-3.5 space-y-2.5 text-center">
+          <div id="fbInnerVault" class="hidden fb-card p-4 space-y-3 text-center">
+            <div class="w-10 h-10 mx-auto rounded-full bg-fbBlue/15 text-fbBlue flex items-center justify-center">
+              <i class="fa-solid fa-lock"></i>
+            </div>
             <p class="text-xs text-fbSubText">لمشاهدة وإدارة جميع الرسايل السرية المحفوظة في الخزنة:</p>
-            <button onclick="switchScreen('secret')" class="px-4 py-2 rounded-lg bg-fbBlue hover:bg-fbBlueHover text-white font-bold text-xs transition active:scale-95">
+            <button onclick="switchScreen('secret')" class="px-5 py-2 rounded-lg bg-fbBlue hover:bg-fbBlueHover text-white font-bold text-xs transition active:scale-95">
               الذهاب إلى الخزنة السرية
             </button>
           </div>
@@ -1001,6 +1099,8 @@
       document.getElementById("prayerCount").textContent = val;
       const fbTabPrayerNum = document.getElementById("fbTabPrayerNum");
       if (fbTabPrayerNum) fbTabPrayerNum.textContent = val;
+      const fbPrayerSummary = document.getElementById("fbPrayerSummary");
+      if (fbPrayerSummary) fbPrayerSummary.textContent = val;
     }
 
     async function initStorage() {
@@ -1194,18 +1294,27 @@
         art.className = "fb-card p-3.5 space-y-3";
         art.innerHTML = `
           <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2.5">
               <img src="633353320_122159746688892020_5094424994701603299_n.jpg" alt="" class="w-9 h-9 rounded-full object-cover object-top" />
               <div>
-                <h4 class="font-bold text-xs text-fbText">توفيقيه الحديدي</h4>
-                <span class="text-[10px] text-fbSubText post-date"></span>
+                <div class="flex items-center gap-1">
+                  <h4 class="font-bold text-[13px] text-fbText">توفيقيه الحديدي</h4>
+                  <span class="w-3.5 h-3.5 rounded-full bg-fbBlue text-white text-[8px] flex items-center justify-center">
+                    <i class="fa-solid fa-check"></i>
+                  </span>
+                </div>
+                <div class="flex items-center gap-1 text-[11px] text-fbSubText">
+                  <span class="post-date"></span>
+                  <span>•</span>
+                  <i class="fa-solid fa-earth-americas text-[9px]"></i>
+                </div>
               </div>
             </div>
             <button type="button" class="post-del w-7 h-7 rounded-full text-fbSubText hover:bg-fbSecondary/60 flex items-center justify-center" aria-label="حذف المنشور">
               <i class="fa-solid fa-ellipsis"></i>
             </button>
           </div>
-          <p class="post-text text-xs text-fbText leading-relaxed whitespace-pre-wrap"></p>
+          <p class="post-text text-[13px] text-fbText leading-relaxed whitespace-pre-wrap"></p>
           <img class="post-img hidden w-full max-h-96 object-cover rounded-xl" alt="" />
           <div class="post-summary hidden items-center gap-1 text-[11px] text-fbSubText"></div>
           <div class="flex items-center justify-between pt-2 border-t border-fbDivider text-xs text-fbSubText">
@@ -1271,6 +1380,7 @@
         n.textContent = String(total);
         sum.appendChild(n);
         sum.classList.remove("hidden");
+        sum.classList.add("flex");
       }
 
       const btn = art.querySelector(".post-react");
@@ -1278,7 +1388,7 @@
       const ic = document.createElement("span");
       ic.textContent = cur ? cur.e : "👍";
       const lb = document.createElement("span");
-      lb.textContent = cur ? cur.l : "تفاعل";
+      lb.textContent = cur ? cur.l : "أعجبني";
       btn.append(ic, lb);
       if (cur) btn.classList.add("text-fbBlue");
 
@@ -1357,6 +1467,10 @@
         prompt("انسخي الرابط من هنا", url);
       }
     }
+
+    window.sharePinnedPost = function () {
+      sharePost({ text: "أول رسالة بدأت حكايتنا بجدعنة وهزار وفضلت ذكرى مميزة على طول 💙" });
+    };
 
     function compressImage(file, maxSide = 900, quality = 0.72) {
       return new Promise((resolve, reject) => {
@@ -1498,16 +1612,23 @@
     };
 
     window.unlockVault = function () {
-      const val = document.getElementById("pinInput").value.trim();
+      const pinInput = document.getElementById("pinInput");
+      const val = pinInput.value.trim();
       if (val === SECRET_PIN) {
         isVaultUnlocked = true;
-        document.getElementById("pinInput").value = "";
+        pinInput.value = "";
+        pinInput.classList.remove("pin-shake");
         document.getElementById("pinLockBox").classList.add("hidden");
         document.getElementById("vaultMessagesBox").classList.remove("hidden");
         updateMessageCountBadge();
         renderMessages();
         showToast("تم فتح الخزنة السرية");
       } else {
+        pinInput.classList.remove("pin-shake");
+        void pinInput.offsetWidth;
+        pinInput.classList.add("pin-shake");
+        pinInput.value = "";
+        pinInput.focus();
         showToast("الرقم السري غير صحيح");
       }
     };
@@ -1546,25 +1667,62 @@
     initStorage();
   </script>
 
-  <!-- ==================== سكريبت العداد والتنقل والصوت ==================== -->
+  <!-- ==================== سكريبت اللوك سكرين والعداد والتنقل والصوت ==================== -->
   <script>
-    window.addEventListener("DOMContentLoaded", () => {
-      const splash = document.getElementById("splashScreen");
-      if (!splash) return;
+    (function () {
+      const stages = [
+        { btn: "دوسي 😂", sub: "إيه ده بطيئة أوي كده ليه؟" },
+        { btn: "انجزي دوسي 🏃‍♂️", sub: "لسه برضو؟ ركزي شوية!" },
+        { btn: "طب مش فاتح 😜", sub: "خلاص مش لاعب.. جربي تاني" },
+        { btn: "خلاص دوسي بجد 🙈", sub: "المرة دي بجد مش ههرب" },
+        { btn: "بجد آخر مرة 🧡", sub: "يلا دوسي عشان نفتح بقى!" }
+      ];
 
-      setTimeout(() => {
-        splash.classList.add("opacity-0", "scale-105", "pointer-events-none");
+      let step = 0;
+
+      function hideSplashNow() {
+        const splash = document.getElementById("splashScreen");
         document.body.classList.remove("overflow-hidden");
         document.body.style.overflow = "";
         document.documentElement.style.overflow = "";
-
+        if (!splash) return;
+        splash.style.opacity = "0";
+        splash.style.transform = "scale(1.04)";
+        splash.style.pointerEvents = "none";
         setTimeout(() => {
+          splash.style.display = "none";
           splash.remove();
-        }, 750);
-      }, 2800);
-    });
+        }, 450);
+      }
 
-    const START_DATE = new Date("2026-09-14T00:30:00").getTime();
+      window.handleRunawayClick = function (e) {
+        if (e) e.stopPropagation();
+        const btn = document.getElementById("runawayBtn");
+        const sub = document.getElementById("splashSubtext");
+        if (!btn) return;
+
+        if (step < stages.length) {
+          const current = stages[step];
+          btn.textContent = current.btn;
+          if (sub) sub.textContent = current.sub;
+
+          const offsetX = (Math.random() > 0.5 ? 1 : -1) * (55 + Math.floor(Math.random() * 45));
+          const offsetY = (Math.random() > 0.5 ? 1 : -1) * (35 + Math.floor(Math.random() * 35));
+          const rotate = (Math.random() > 0.5 ? 1 : -1) * (4 + Math.floor(Math.random() * 6));
+
+          btn.style.transform = `translate(${offsetX}px, ${offsetY}px) rotate(${rotate}deg)`;
+          step++;
+        } else {
+          btn.style.transform = "translate(0px, 0px) scale(1.05)";
+          btn.textContent = "أهلاً بيكي يا ست الكل ✨";
+          setTimeout(hideSplashNow, 350);
+        }
+      };
+
+      window.dismissSplash = hideSplashNow;
+    })();
+
+    const START_DATE = new Date("2026-09-14T00:30:00+02:00").getTime();
 
     function updateFriendshipCounter() {
       const now = Date.now();
@@ -1615,15 +1773,18 @@
       const panels = {
         all: document.getElementById("fbInnerAll"),
         about: document.getElementById("fbInnerAbout"),
+        photos: document.getElementById("fbInnerPhotos"),
         vault: document.getElementById("fbInnerVault")
       };
       const btns = {
         all: document.getElementById("fbTabAll"),
         about: document.getElementById("fbTabAbout"),
+        photos: document.getElementById("fbTabPhotos"),
         vault: document.getElementById("fbTabVault")
       };
 
       Object.keys(panels).forEach(key => {
+        if (!panels[key] || !btns[key]) return;
         if (key === tab) {
           panels[key].classList.remove("hidden");
           btns[key].classList.add("text-fbBlue", "border-fbBlue");
@@ -1647,21 +1808,20 @@
     function toggleFbLike() {
       fbLiked = !fbLiked;
       const btn = document.getElementById("fbLikeBtn");
-      const num = document.getElementById("fbLikeNum");
+      const summary = document.getElementById("fbLikeSummary");
       if (fbLiked) {
         btn.classList.add("text-fbBlue");
-        num.textContent = "6,000";
+        if (summary) summary.textContent = "6,000";
       } else {
         btn.classList.remove("text-fbBlue");
-        num.textContent = "5,999";
+        if (summary) summary.textContent = "5,999";
       }
     }
 
     function toggleTraitCard(card) {
-      const detail = card.querySelector(".trait-detail");
       const icon = card.querySelector(".chevron-icon");
-      detail.classList.toggle("hidden");
-      icon.classList.toggle("rotate-180");
+      card.classList.toggle("is-open");
+      if (icon) icon.classList.toggle("rotate-180");
     }
 
     const duasList = [
