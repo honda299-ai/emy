@@ -324,12 +324,10 @@
   <!-- ==================== شاشة التحميل التفاعلية (Splash Screen) ==================== -->
   <div
     id="splashScreen"
-    style="position: fixed; inset: 0; z-index: 9999; width: 100%; height: 100dvh; background: #0A0A0A; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.5rem; text-align: center; transition: opacity 0.45s ease, transform 0.45s ease; overflow: hidden;"
+    style="position: fixed; inset: 0; z-index: 9999; width: 100%; height: 100dvh; background: radial-gradient(circle at 50% 24%, rgba(255, 107, 0, 0.14), rgba(10, 10, 10, 0.98) 62%), #0A0A0A; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.5rem; text-align: center; transition: opacity 0.45s ease, transform 0.45s ease; overflow: hidden;"
   >
-    <div style="position: absolute; width: 18rem; height: 18rem; background: rgba(255, 107, 0, 0.1); border-radius: 9999px; filter: blur(48px); pointer-events: none;"></div>
-
-    <div style="position: relative; z-index: 10; display: flex; flex-direction: column; align-items: center; max-width: 340px; width: 100%;">
-      <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden bg-surfaceDark splash-avatar-ring mb-5">
+    <div style="position: relative; z-index: 10; display: flex; flex-direction: column; align-items: center; max-width: 350px; width: 100%; background: linear-gradient(155deg, rgba(22, 22, 22, 0.92), rgba(13, 13, 13, 0.95)); border: 1px solid rgba(255, 107, 0, 0.22); border-radius: 28px; padding: 1.75rem 1.25rem 1.25rem; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);">
+      <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden bg-surfaceDark splash-avatar-ring mb-4">
         <img
           src="633353320_122159746688892020_5094424994701603299_n.jpg"
           alt="توفي"
@@ -339,24 +337,37 @@
         <div class="hidden w-full h-full flex items-center justify-center text-4xl font-extrabold text-neonOrange">ت</div>
       </div>
 
-      <h2 id="splashHeadline" class="text-xl sm:text-2xl font-extrabold text-white tracking-wide mb-2">
+      <span class="px-3 py-0.5 rounded-full bg-neonOrange/10 border border-neonOrange/25 text-[11px] font-bold text-neonOrange mb-2">
+        وضع المزاولة شغال
+      </span>
+
+      <h2 id="splashHeadline" class="text-lg sm:text-xl font-extrabold text-white tracking-wide mb-1.5">
         استني يا ست بفتح البرنامج
       </h2>
 
-      <p id="splashSubtext" class="text-xs text-neutral-400 mb-6">
-        لو شاطرة امسكي الزرار وافتحيه 😉
+      <p id="splashSubtext" class="text-xs text-neutral-400 mb-3 min-h-[1.25rem] transition-all duration-200">
+        لو شاطرة امسكي الزرار وافتحيه
       </p>
 
+      <div class="flex items-center justify-center gap-1.5 mb-3" aria-hidden="true">
+        <span id="stepDot0" class="w-5 h-1.5 rounded-full bg-neonOrange transition-all duration-200"></span>
+        <span id="stepDot1" class="w-2 h-1.5 rounded-full bg-white/15 transition-all duration-200"></span>
+        <span id="stepDot2" class="w-2 h-1.5 rounded-full bg-white/15 transition-all duration-200"></span>
+        <span id="stepDot3" class="w-2 h-1.5 rounded-full bg-white/15 transition-all duration-200"></span>
+        <span id="stepDot4" class="w-2 h-1.5 rounded-full bg-white/15 transition-all duration-200"></span>
+        <span id="stepDot5" class="w-2 h-1.5 rounded-full bg-white/15 transition-all duration-200"></span>
+      </div>
+
       <!-- منطقة حركة الزرار الهارب -->
-      <div id="runawayStage" class="relative w-full h-44 flex items-center justify-center">
+      <div id="runawayStage" class="relative w-full h-44 rounded-2xl bg-black/45 border border-white/5 flex items-center justify-center overflow-hidden">
         <button
           id="runawayBtn"
           type="button"
           onclick="window.handleRunawayClick && window.handleRunawayClick(event)"
-          style="transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;"
-          class="px-6 py-3 rounded-2xl bg-neonOrange hover:bg-orangeGlow text-matteBlack font-extrabold text-sm shadow-[0_10px_25px_rgba(255,107,0,0.4)] select-none active:scale-95 whitespace-nowrap cursor-pointer"
+          style="transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, box-shadow 0.2s ease;"
+          class="px-5 py-3 rounded-2xl bg-neonOrange hover:bg-orangeGlow text-matteBlack font-extrabold text-sm shadow-[0_10px_25px_rgba(255,107,0,0.42)] border border-orangeGlow/50 select-none active:scale-95 whitespace-nowrap cursor-pointer"
         >
-          دوسي هنا عشان تفتحي 👀
+          دوسي هنا عشان تفتحي
         </button>
       </div>
     </div>
@@ -1671,14 +1682,28 @@
   <script>
     (function () {
       const stages = [
-        { btn: "دوسي 😂", sub: "إيه ده بطيئة أوي كده ليه؟" },
-        { btn: "انجزي دوسي 🏃‍♂️", sub: "لسه برضو؟ ركزي شوية!" },
-        { btn: "طب مش فاتح 😜", sub: "خلاص مش لاعب.. جربي تاني" },
-        { btn: "خلاص دوسي بجد 🙈", sub: "المرة دي بجد مش ههرب" },
-        { btn: "بجد آخر مرة 🧡", sub: "يلا دوسي عشان نفتح بقى!" }
+        { btn: "دوسي", sub: "إيه ده بطيئة أوي كده ليه؟" },
+        { btn: "انجزي دوسي", sub: "لسه برضو؟ ركزي شوية!" },
+        { btn: "طب مش فاتح", sub: "خلاص مش لاعب.. جربي تاني" },
+        { btn: "خلاص دوسي بجد", sub: "المرة دي بجد مش ههرب" },
+        { btn: "بجد آخر مرة", sub: "يلا دوسي عشان نفتح بقى!" }
       ];
 
       let step = 0;
+
+      function updateDots(activeIdx) {
+        for (let i = 0; i <= 5; i++) {
+          const dot = document.getElementById("stepDot" + i);
+          if (!dot) continue;
+          if (i === activeIdx) {
+            dot.className = "w-5 h-1.5 rounded-full bg-neonOrange transition-all duration-200";
+          } else if (i < activeIdx) {
+            dot.className = "w-2 h-1.5 rounded-full bg-neonOrange/45 transition-all duration-200";
+          } else {
+            dot.className = "w-2 h-1.5 rounded-full bg-white/15 transition-all duration-200";
+          }
+        }
+      }
 
       function hideSplashNow() {
         const splash = document.getElementById("splashScreen");
@@ -1699,6 +1724,7 @@
         if (e) e.stopPropagation();
         const btn = document.getElementById("runawayBtn");
         const sub = document.getElementById("splashSubtext");
+        const stage = document.getElementById("runawayStage");
         if (!btn) return;
 
         if (step < stages.length) {
@@ -1706,15 +1732,23 @@
           btn.textContent = current.btn;
           if (sub) sub.textContent = current.sub;
 
-          const offsetX = (Math.random() > 0.5 ? 1 : -1) * (55 + Math.floor(Math.random() * 45));
-          const offsetY = (Math.random() > 0.5 ? 1 : -1) * (35 + Math.floor(Math.random() * 35));
-          const rotate = (Math.random() > 0.5 ? 1 : -1) * (4 + Math.floor(Math.random() * 6));
+          const stageW = stage ? stage.clientWidth : 300;
+          const stageH = stage ? stage.clientHeight : 176;
+          const maxX = Math.max(36, Math.floor((stageW - btn.offsetWidth) / 2) - 10);
+          const maxY = Math.max(24, Math.floor((stageH - btn.offsetHeight) / 2) - 10);
+
+          const offsetX = (Math.random() > 0.5 ? 1 : -1) * Math.min(maxX, 42 + Math.floor(Math.random() * 48));
+          const offsetY = (Math.random() > 0.5 ? 1 : -1) * Math.min(maxY, 22 + Math.floor(Math.random() * 28));
+          const rotate = (Math.random() > 0.5 ? 1 : -1) * (3 + Math.floor(Math.random() * 5));
 
           btn.style.transform = `translate(${offsetX}px, ${offsetY}px) rotate(${rotate}deg)`;
           step++;
+          updateDots(step);
         } else {
+          updateDots(5);
           btn.style.transform = "translate(0px, 0px) scale(1.05)";
-          btn.textContent = "أهلاً بيكي يا ست الكل ✨";
+          btn.textContent = "أهلاً بيكي يا ست الكل";
+          if (sub) sub.textContent = "خلاص مسكناه.. جاري الفتح";
           setTimeout(hideSplashNow, 350);
         }
       };
