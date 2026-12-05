@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0A0A0A" />
+  <meta name="theme-color" content="#0b1020" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>توفي | مساحة صداقة خاصة</title>
   <meta property="og:type" content="website" />
   <meta property="og:title" content="توفي | مساحة صداقة خاصة" />
-  <meta property="og:description" content="مساحة صداقة خاصة 💛 افتح اللينك وشوف." />
+  <meta property="og:description" content="مساحة صداقة خاصة افتح اللينك وشوف." />
   <meta property="og:url" content="https://honda299-ai.github.io/emy/" />
   <meta property="og:image" content="https://honda299-ai.github.io/emy/633353320_122159746688892020_5094424994701603299_n.jpg" />
   <meta property="og:image:width" content="1080" />
@@ -19,7 +19,7 @@
   <!-- خطوط عربية عصرية (Cairo & Tajawal) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
 
   <!-- أيقونات Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
@@ -32,14 +32,14 @@
       theme: {
         extend: {
           fontFamily: {
-            cairo: ['Cairo', 'Tajawal', 'sans-serif'],
+            cairo: ['Readex Pro', 'Cairo', 'Tajawal', 'sans-serif'],
           },
           colors: {
-            matteBlack: '#0A0A0A',
-            cardDark: '#131313',
-            surfaceDark: '#1B1B1B',
-            neonOrange: '#FF6B00',
-            orangeGlow: '#FF8533',
+            matteBlack: '#120e26',
+            cardDark: '#1a1535',
+            surfaceDark: '#241e45',
+            neonOrange: '#FFA463',
+            orangeGlow: '#FFBD85',
             fbBg: '#18191A',
             fbCard: '#242526',
             fbSecondary: '#3A3B3C',
@@ -74,9 +74,9 @@
       max-width: 100%;
       overflow-x: clip;
       overflow-y: visible;
-      font-family: 'Cairo', 'Tajawal', sans-serif;
-      background-color: #0A0A0A;
-      color: #F4F4F5;
+      font-family: 'Readex Pro', 'Cairo', 'Tajawal', sans-serif;
+      background-color: #0b1020;
+      color: #f4f1ff;
       margin: 0;
       padding: 0;
       min-height: 100dvh;
@@ -101,15 +101,17 @@
     }
 
     .glass-card {
-      background: linear-gradient(145deg, #151515 0%, #101010 100%);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 22px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      background: linear-gradient(145deg, rgba(255,255,255,.14), rgba(255,255,255,.05));
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 26px;
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      backdrop-filter: blur(22px) saturate(160%);
+      box-shadow: 0 10px 40px rgba(4, 6, 20, 0.35), inset 0 1px 0 rgba(255,255,255,.26);
       transition: border-color 0.25s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
     }
 
     .glass-card:hover {
-      border-color: rgba(255, 107, 0, 0.28);
+      border-color: rgba(255, 164, 99, 0.28);
     }
 
     .trait-card:active {
@@ -133,21 +135,23 @@
     }
 
     .avatar-glow {
-      box-shadow: 0 0 0 3px #0A0A0A, 0 0 0 5px #FF6B00, 0 10px 25px rgba(255, 107, 0, 0.25);
+      box-shadow: 0 0 0 3px #120e26, 0 0 0 5px #FFA463, 0 10px 25px rgba(255, 164, 99, 0.25);
     }
 
     .first-msg-card {
-      background: radial-gradient(circle at top right, rgba(255, 107, 0, 0.08), transparent 60%), #131313;
-      border: 1px solid rgba(255, 107, 0, 0.22);
-      border-radius: 22px;
+      background: radial-gradient(circle at top right, rgba(255, 164, 99, 0.16), transparent 60%), linear-gradient(145deg, rgba(255,255,255,.13), rgba(255,255,255,.04));
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      backdrop-filter: blur(22px) saturate(160%);
+      border-radius: 26px;
       position: relative;
       overflow: hidden;
     }
 
     .chat-memory-bubble {
-      background: linear-gradient(135deg, #1E1E1E 0%, #171717 100%);
+      background: linear-gradient(135deg, rgba(255,255,255,.16), rgba(255,255,255,.06));
       border: 1px solid rgba(255, 255, 255, 0.07);
-      border-right: 3.5px solid #FF6B00;
+      border-right: 3.5px solid #FFA463;
       border-radius: 18px 4px 18px 18px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04);
       position: relative;
@@ -157,8 +161,9 @@
     .fb-surface {
       background-color: #18191A;
       color: #E4E6EB;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Tahoma, Arial, sans-serif;
       overflow: hidden;
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
     }
@@ -198,8 +203,8 @@
     }
 
     .nav-btn.is-active {
-      color: #FF6B00;
-      background: rgba(255, 107, 0, 0.12);
+      color: #FFA463;
+      background: rgba(255, 164, 99, 0.12);
     }
 
     .nav-btn.is-active-fb {
@@ -211,8 +216,8 @@
       width: 4px;
       height: 4px;
       border-radius: 99px;
-      background-color: #FF6B00;
-      box-shadow: 0 0 8px #FF6B00;
+      background-color: #FFA463;
+      box-shadow: 0 0 8px #FFA463;
       opacity: 0;
       transform: scale(0);
       transition: all 0.25s ease;
@@ -246,8 +251,8 @@
     }
 
     @keyframes softPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 107, 0, 0.45); }
-      50% { box-shadow: 0 0 0 12px rgba(255, 107, 0, 0); }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 164, 99, 0.45); }
+      50% { box-shadow: 0 0 0 12px rgba(255, 164, 99, 0); }
     }
     .prayer-pulse {
       animation: softPulse 2.4s infinite;
@@ -273,7 +278,7 @@
       width: 2.5px;
       height: 4px;
       border-radius: 99px;
-      background-color: #FF6B00;
+      background-color: #FFA463;
     }
     .is-playing .eq-bar:nth-child(1) { animation: eqBar 0.6s infinite ease-in-out; }
     .is-playing .eq-bar:nth-child(2) { animation: eqBar 0.45s infinite ease-in-out 0.15s; }
@@ -281,11 +286,11 @@
 
     @keyframes splashRingPulse {
       0%, 100% {
-        box-shadow: 0 0 0 4px #0A0A0A, 0 0 0 6px #FF6B00, 0 0 25px rgba(255, 107, 0, 0.35);
+        box-shadow: 0 0 0 4px #120e26, 0 0 0 6px #FFA463, 0 0 25px rgba(255, 164, 99, 0.35);
         transform: scale(1);
       }
       50% {
-        box-shadow: 0 0 0 4px #0A0A0A, 0 0 0 8px #FF8533, 0 0 42px rgba(255, 107, 0, 0.65);
+        box-shadow: 0 0 0 4px #120e26, 0 0 0 8px #FFBD85, 0 0 42px rgba(255, 164, 99, 0.65);
         transform: scale(1.03);
       }
     }
@@ -314,19 +319,66 @@
     }
 
     ::-webkit-scrollbar { width: 5px; }
-    ::-webkit-scrollbar-track { background: #0A0A0A; }
+    ::-webkit-scrollbar-track { background: #120e26; }
     ::-webkit-scrollbar-thumb { background: #262626; border-radius: 10px; }
-    ::-webkit-scrollbar-thumb:hover { background: #FF6B00; }
+    ::-webkit-scrollbar-thumb:hover { background: #FFA463; }
+
+    /* ===== طبقة الزجاج + الألوان الجديدة ===== */
+    .orbs { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+    .orbs i { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .5; animation: orbFloat 18s ease-in-out infinite alternate; }
+    .orbs i:nth-child(1) { width: 60vmax; height: 60vmax; background: #6b5cff; top: -20vmax; right: -15vmax; }
+    .orbs i:nth-child(2) { width: 50vmax; height: 50vmax; background: #ff6fae; bottom: -18vmax; left: -14vmax; animation-delay: -6s; }
+    .orbs i:nth-child(3) { width: 34vmax; height: 34vmax; background: #ffa463; top: 40%; left: 30%; opacity: .22; animation-delay: -11s; }
+    @keyframes orbFloat { to { transform: translate(6vmax, -5vmax) scale(1.12); } }
+
+    [class*="bg-surfaceDark"] { background-color: rgba(255,255,255,.08) !important; }
+    [class~="bg-matteBlack"] { background-color: rgba(255,255,255,.08) !important; }
+    header[class*="bg-matteBlack"], [class*="bg-cardDark"] {
+      background-color: rgba(255,255,255,.10) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 12px 35px rgba(4,6,20,.4) !important;
+    }
+    header[class*="bg-matteBlack"] { box-shadow: none !important; border-bottom-color: rgba(255,255,255,.14) !important; }
+    [class~="bg-neonOrange"] { background-image: linear-gradient(135deg, #FFB86B, #FF7EB6); }
+    [class~="bg-neonOrange"]:hover { filter: brightness(1.06); }
+    .nav-btn.is-active { background: rgba(255,255,255,.16); box-shadow: inset 0 1px 0 rgba(255,255,255,.28); }
+
+    /* واقعية صفحة الفيس */
+    .fb-card { border-radius: 10px; }
+    .fb-surface button, .fb-surface textarea { font-family: inherit; }
+
+    .nav-ic { width: 22px; height: 22px; display: block; transition: transform .25s; }
+    .nav-btn.is-active .nav-ic, .nav-btn.is-active-fb .nav-ic { transform: translateY(-1px) scale(1.08); }
+    .nav-btn { padding: 8px 2px 6px; }
+    .nav-btn.is-active-fb { color: #fff; background: rgba(24,119,242,.22); box-shadow: inset 0 1px 0 rgba(255,255,255,.25); }
+    .nav-btn:not(.is-active-fb) .fb-logo { filter: saturate(.75) opacity(.85); }
+
+    .avatar-glow { padding: 3px; background-image: conic-gradient(from 200deg, #FFB86B, #FF7EB6, #8b7bff, #FFB86B); box-shadow: 0 14px 34px rgba(255,126,182,.3) !important; }
+    .avatar-glow img { border-radius: 9999px; }
+
+    .mood-chip { flex: none; font: inherit; font-size: 12px; font-weight: 600; color: #e9e6ff; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2); padding: 7px 14px; border-radius: 999px; transition: all .2s; }
+    .mood-chip.on { background: linear-gradient(135deg, #FFB86B, #FF7EB6); color: #1a1030; border-color: transparent; }
+
+    .splash-dot { width: 7px; height: 7px; border-radius: 99px; background: rgba(255,255,255,.2); transition: all .3s; display: block; }
+    .splash-dot.on { width: 20px; background: linear-gradient(90deg, #FFB86B, #FF7EB6); }
+
+    .audio-prog { position: absolute; left: 0; right: 0; bottom: 0; height: 2.5px; background: rgba(255,255,255,.1); direction: ltr; }
+    .audio-prog i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #FFB86B, #FF7EB6); }
+
+    .burst-heart { position: fixed; z-index: 90; pointer-events: none; width: 22px; height: 22px; animation: burstUp 1.1s ease-out forwards; }
+    @keyframes burstUp { 0% { opacity: 1; transform: translate(0,0) scale(.6); } 100% { opacity: 0; transform: translate(var(--dx), -150px) scale(1.2); } }
   </style>
 </head>
 <body class="min-h-screen selection:bg-neonOrange selection:text-matteBlack">
 
+  <div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+
   <!-- ==================== شاشة التحميل التفاعلية (Splash Screen) ==================== -->
   <div
     id="splashScreen"
-    style="position: fixed; inset: 0; z-index: 9999; width: 100%; height: 100dvh; background: #0A0A0A; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.5rem; text-align: center; transition: opacity 0.45s ease, transform 0.45s ease; overflow: hidden;"
+    style="position: fixed; inset: 0; z-index: 9999; width: 100%; height: 100dvh; background: radial-gradient(120% 80% at 85% 0%, #2d2166 0%, transparent 58%), radial-gradient(100% 70% at 0% 100%, #5a2150 0%, transparent 58%), #0b1020; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.5rem; text-align: center; transition: opacity 0.45s ease, transform 0.45s ease; overflow: hidden;"
   >
-    <div style="position: absolute; width: 18rem; height: 18rem; background: rgba(255, 107, 0, 0.1); border-radius: 9999px; filter: blur(48px); pointer-events: none;"></div>
+    <div style="position: absolute; width: 18rem; height: 18rem; background: rgba(255, 164, 99, 0.1); border-radius: 9999px; filter: blur(48px); pointer-events: none;"></div>
 
     <div style="position: relative; z-index: 10; display: flex; flex-direction: column; align-items: center; max-width: 340px; width: 100%;">
       <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden bg-surfaceDark splash-avatar-ring mb-5">
@@ -344,7 +396,7 @@
       </h2>
 
       <p id="splashSubtext" class="text-xs text-neutral-400 mb-6">
-        لو شاطرة امسكي الزرار وافتحيه 😉
+        لو شاطرة امسكي الزرار وافتحيه
       </p>
 
       <!-- منطقة حركة الزرار الهارب -->
@@ -356,16 +408,27 @@
           style="transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;"
           class="px-6 py-3 rounded-2xl bg-neonOrange hover:bg-orangeGlow text-matteBlack font-extrabold text-sm shadow-[0_10px_25px_rgba(255,107,0,0.4)] select-none active:scale-95 whitespace-nowrap cursor-pointer"
         >
-          دوسي هنا عشان تفتحي 👀
+          دوسي هنا عشان تفتحي
         </button>
+      </div>
+      <div class="flex gap-2 justify-center -mt-2" aria-hidden="true">
+        <i class="splash-dot"></i><i class="splash-dot"></i><i class="splash-dot"></i><i class="splash-dot"></i><i class="splash-dot"></i>
       </div>
     </div>
   </div>
 
   <!-- ملف الأغنية في الخلفية -->
-  <audio id="bgAudio" loop preload="metadata">
-    <source src="song.mp3" type="audio/mpeg" />
-  </audio>
+  <!-- مكان الأغنية
+       1) حطي ملف الأغنية جنب index.html (مثلاً song.mp3)
+       2) غيّري المسار والاسم من الأسطر اللي تحت -->
+  <script>
+    window.SONG_CONFIG = {
+      src: "song.mp3",                      // اسم ملف الأغنية
+      title: "أغنية خاصة لـ توفي",           // اسم الأغنية اللي هيظهر
+      artist: ""                            // اسم المطرب (اختياري)
+    };
+  </script>
+  <audio id="bgAudio" loop preload="metadata"></audio>
 
   <!-- ==================== الهيدر العلوي البسيط ==================== -->
   <header class="sticky top-0 z-30 bg-matteBlack/90 backdrop-blur-md border-b border-white/5 safe-top">
@@ -404,7 +467,7 @@
       <div class="glass-card p-5 text-center relative overflow-hidden">
         <div class="absolute -top-16 left-1/2 -translate-x-1/2 w-56 h-56 bg-neonOrange/10 rounded-full blur-3xl pointer-events-none"></div>
 
-        <div class="relative w-20 h-20 mx-auto mb-3.5 rounded-full avatar-glow overflow-hidden bg-surfaceDark soft-float-pic">
+        <div class="relative w-24 h-24 mx-auto mb-3.5 rounded-full avatar-glow overflow-hidden bg-surfaceDark soft-float-pic">
           <img
             src="633353320_122159746688892020_5094424994701603299_n.jpg"
             alt="توفي"
@@ -415,7 +478,7 @@
         </div>
 
         <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-neonOrange/10 border border-neonOrange/25 text-neonOrange text-xs font-bold mb-2">
-          <i class="fa-solid fa-sparkles text-[10px]"></i>
+          <i class="fa-solid fa-star text-[10px]"></i>
           <span>أجدع صاحبة وسند</span>
         </div>
 
@@ -444,6 +507,27 @@
         <p class="text-xs leading-relaxed text-neutral-300 bg-surfaceDark/50 rounded-xl p-3.5 border border-white/5">
           "في ناس بتدخل حياتنا صدفة، بس وجودهم وجدعنتهم بيخلونا نحمد ربنا كل يوم إنهم بقوا جزء أساسي من دنيتنا.. وإنتي يا توفي أولهم."
         </p>
+      </div>
+
+      <!-- المحطة الجاية -->
+      <div class="glass-card p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-neonOrange/15 border border-neonOrange/30 text-neonOrange flex items-center justify-center text-sm"><i class="fa-solid fa-flag-checkered"></i></div>
+            <div>
+              <h3 class="text-sm font-extrabold text-white leading-tight" id="msTitle">المحطة الجاية</h3>
+              <span class="text-[11px] text-neutral-400" id="msSub">...</span>
+            </div>
+          </div>
+          <span id="msPct" class="text-sm font-extrabold text-neonOrange tabular-nums">0%</span>
+        </div>
+        <div class="h-2 rounded-full bg-white/10 overflow-hidden"><div id="msBar" class="h-full rounded-full" style="width:0%;background:linear-gradient(90deg,#FFB86B,#FF7EB6);transition:width 1.2s cubic-bezier(.22,1,.36,1)"></div></div>
+      </div>
+
+      <!-- رسالة اليوم -->
+      <div class="glass-card p-4 text-center space-y-2">
+        <span class="text-[11px] font-bold text-neonOrange">رسالة النهاردة</span>
+        <p id="dailyNote" class="text-[13.5px] text-neutral-100 leading-[1.9] font-medium">...</p>
       </div>
 
       <!-- بوكس أول رسالة بينا -->
@@ -478,7 +562,7 @@
         <div class="flex items-center justify-center gap-2 pt-0.5 text-center">
           <span class="h-[1px] flex-1 bg-gradient-to-l from-neonOrange/30 to-transparent"></span>
           <p class="text-[11px] font-bold text-neonOrange/90 px-1">
-            من رسالة هزار ومزاولة لـ أجدع صاحبة وسند في الدنيا 🧡
+            من رسالة هزار ومزاولة لـ أجدع صاحبة وسند في الدنيا
           </p>
           <span class="h-[1px] flex-1 bg-gradient-to-r from-neonOrange/30 to-transparent"></span>
         </div>
@@ -626,8 +710,16 @@
           class="w-full bg-surfaceDark text-white placeholder-neutral-500 text-sm rounded-2xl p-4 border border-white/10 focus:outline-none focus:border-neonOrange/60 transition resize-none leading-relaxed"
         ></textarea>
 
+        <div id="moodChips" class="flex gap-2 overflow-x-auto pb-1" style="scrollbar-width:none">
+          <button type="button" class="mood-chip on" data-v="دعوة حلوة">دعوة حلوة</button>
+          <button type="button" class="mood-chip" data-v="ذكرى وموقف">ذكرى وموقف</button>
+          <button type="button" class="mood-chip" data-v="فضفضة سرية">فضفضة سرية</button>
+          <button type="button" class="mood-chip" data-v="رسالة مفاجأة">رسالة مفاجأة</button>
+        </div>
+
         <div class="flex items-center justify-between gap-3">
-          <select id="msgMood" class="bg-surfaceDark text-neutral-300 text-xs rounded-xl px-3.5 py-2.5 border border-white/10 focus:outline-none focus:border-neonOrange/50">
+          <span id="msgCount" class="text-[11px] text-neutral-400 tabular-nums">0 حرف</span>
+          <select id="msgMood" class="hidden bg-surfaceDark text-neutral-300 text-xs rounded-xl px-3.5 py-2.5 border border-white/10 focus:outline-none focus:border-neonOrange/50">
             <option value="دعوة حلوة">نوع الرسالة: دعوة حلوة</option>
             <option value="ذكرى وموقف">نوع الرسالة: ذكرى وموقف</option>
             <option value="فضفضة سرية">نوع الرسالة: فضفضة سرية</option>
@@ -760,7 +852,7 @@
               <span>مراسلة</span>
             </button>
 
-            <button onclick="showToast('أجدع صاحبة في قائمة الأصدقاء 💙')" class="flex-1 h-9 rounded-lg bg-fbSecondary hover:bg-fbHover text-fbText font-bold text-xs flex items-center justify-center gap-1.5 transition active:scale-95">
+            <button onclick="showToast('أجدع صاحبة في قائمة الأصدقاء')" class="flex-1 h-9 rounded-lg bg-fbSecondary hover:bg-fbHover text-fbText font-bold text-xs flex items-center justify-center gap-1.5 transition active:scale-95">
               <i class="fa-solid fa-user-check text-xs"></i>
               <span>الأصدقاء</span>
             </button>
@@ -812,6 +904,18 @@
               <button onclick="switchFbInnerTab('about')" class="w-full py-1.5 rounded-lg bg-fbSecondary hover:bg-fbHover text-fbText font-bold text-xs transition">
                 عرض معلومات "حول" الخاصة بـ توفيقيه
               </button>
+            </div>
+
+            <!-- معاينة الصور مثل فيسبوك الحقيقي -->
+            <div class="fb-card p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <h3 class="text-[15px] font-extrabold text-fbText">الصور</h3>
+                <button onclick="switchFbInnerTab('photos')" class="text-fbBlue text-xs font-semibold hover:underline">عرض كل الصور</button>
+              </div>
+              <div class="grid grid-cols-2 gap-1 rounded-lg overflow-hidden">
+                <img src="633353320_122159746688892020_5094424994701603299_n.jpg" alt="" class="w-full aspect-square object-cover object-top" />
+                <img src="742787046_122179468958892020_3502255443426150124_n.jpg" alt="" class="w-full aspect-square object-cover object-center" />
+              </div>
             </div>
 
             <!-- شريط منشور جديد مثل فيسبوك -->
@@ -890,10 +994,13 @@
                     </div>
                   </div>
                 </div>
+                <button type="button" onclick="showToast('خيارات المنشور')" class="w-8 h-8 rounded-full hover:bg-fbSecondary text-fbSubText flex items-center justify-center transition" aria-label="المزيد">
+                  <i class="fa-solid fa-ellipsis"></i>
+                </button>
               </div>
 
               <p class="text-[13px] text-fbText leading-relaxed">
-                أول رسالة بدأت حكايتنا بجدعنة وهزار وفضلت ذكرى مميزة على طول 💙
+                أول رسالة بدأت حكايتنا بجدعنة وهزار وفضلت ذكرى مميزة على طول
               </p>
 
               <div class="fb-chat-bubble p-3.5">
@@ -925,6 +1032,14 @@
                 <button onclick="sharePinnedPost()" class="flex items-center justify-center gap-1.5 font-bold hover:text-fbText py-1.5 rounded-lg hover:bg-fbSecondary/60 transition">
                   <i class="fa-solid fa-share"></i>
                   <span>مشاركة</span>
+                </button>
+              </div>
+
+              <div class="flex items-center gap-2 pt-1">
+                <img src="633353320_122159746688892020_5094424994701603299_n.jpg" alt="" class="w-8 h-8 rounded-full object-cover object-top shrink-0" />
+                <button type="button" onclick="focusFbComposer()" class="flex-1 h-9 px-3.5 rounded-full bg-fbSecondary hover:bg-fbHover text-fbSubText text-xs flex items-center justify-between transition text-right">
+                  <span>اكتبي تعليقاً...</span>
+                  <span class="flex items-center gap-3 text-sm"><i class="fa-regular fa-face-smile"></i><i class="fa-solid fa-camera"></i></span>
                 </button>
               </div>
             </article>
@@ -995,7 +1110,7 @@
 
   <!-- ==================== مشغل الموسيقى العائم فوق شريط التنقل ==================== -->
   <div class="fixed left-0 right-0 z-30 px-4 pointer-events-none safe-audio-bar">
-    <div id="audioBar" class="w-full max-w-[480px] mx-auto pointer-events-auto bg-cardDark/95 backdrop-blur-md border border-neonOrange/30 rounded-2xl px-3.5 py-2.5 shadow-2xl flex items-center justify-between gap-3">
+    <div id="audioBar" class="relative overflow-hidden w-full max-w-[480px] mx-auto pointer-events-auto bg-cardDark/95 backdrop-blur-md border border-white/20 rounded-2xl px-3.5 py-2.5 shadow-2xl flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
         <button onclick="toggleAudio()" class="w-9 h-9 rounded-full bg-neonOrange hover:bg-orangeGlow text-matteBlack flex items-center justify-center text-xs shrink-0 transition active:scale-95" aria-label="تشغيل أو إيقاف الأغنية">
           <i id="playIcon" class="fa-solid fa-play ml-[-1px]"></i>
@@ -1017,32 +1132,33 @@
         </label>
         <input type="file" id="localSongInput" accept="audio/*" class="hidden" onchange="loadLocalSong(event)" />
       </div>
+      <div class="audio-prog"><i id="audioProg"></i></div>
     </div>
   </div>
 
   <!-- ==================== شريط التنقل السفلي العائم (4 أزرار متناسقة) ==================== -->
   <nav class="fixed left-0 right-0 z-40 px-4 pointer-events-none floating-nav-wrap">
-    <div class="w-full max-w-[480px] mx-auto pointer-events-auto bg-cardDark/95 backdrop-blur-xl border border-white/10 rounded-[22px] p-1.5 shadow-[0_12px_35px_rgba(0,0,0,0.85)] grid grid-cols-4 gap-1">
-      <button onclick="switchScreen('home')" id="navHome" class="nav-btn is-active">
-        <i class="fa-solid fa-hourglass-half text-sm"></i>
+    <div class="w-full max-w-[480px] mx-auto pointer-events-auto bg-cardDark/95 backdrop-blur-xl border border-white/20 rounded-[26px] p-1.5 grid grid-cols-4 gap-1">
+      <button onclick="switchScreen('home')" id="navHome" class="nav-btn is-active" aria-label="قصتنا">
+        <svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
         <span class="text-[10.5px] font-bold">قصتنا</span>
         <span class="active-dot"></span>
       </button>
 
-      <button onclick="switchScreen('prayers')" id="navPrayers" class="nav-btn">
-        <i class="fa-solid fa-hands-praying text-sm"></i>
+      <button onclick="switchScreen('prayers')" id="navPrayers" class="nav-btn" aria-label="ادعيلي">
+        <svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         <span class="text-[10.5px] font-bold">ادعيلي</span>
         <span class="active-dot"></span>
       </button>
 
-      <button onclick="switchScreen('secret')" id="navSecret" class="nav-btn">
-        <i class="fa-solid fa-envelope-open-text text-sm"></i>
+      <button onclick="switchScreen('secret')" id="navSecret" class="nav-btn" aria-label="رسايل سرية">
+        <svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="3"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
         <span class="text-[10.5px] font-bold">رسايل سرية</span>
         <span class="active-dot"></span>
       </button>
 
-      <button onclick="switchScreen('fb')" id="navFb" class="nav-btn">
-        <i class="fa-brands fa-facebook-f text-sm"></i>
+      <button onclick="switchScreen('fb')" id="navFb" class="nav-btn" aria-label="فيسبوك">
+        <svg class="nav-ic fb-logo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.9c0-.9.3-1.5 1.6-1.5h1.7V3.5c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.3H7.7V13h2.7v8h3.1z" fill="#fff"/></svg>
         <span class="text-[10.5px] font-bold">فيسبوك</span>
         <span class="active-dot"></span>
       </button>
@@ -1342,12 +1458,12 @@
 
     /* ===== التفاعلات والمشاركة ===== */
     const REACTIONS = [
-      { k: "like", e: "👍", l: "أعجبني" },
-      { k: "love", e: "❤️", l: "أحببته" },
-      { k: "haha", e: "😂", l: "هاها" },
-      { k: "wow", e: "😮", l: "واو" },
-      { k: "sad", e: "😢", l: "أحزنني" },
-      { k: "angry", e: "😡", l: "أغضبني" }
+      { k: "like", e: '<i class="fa-solid fa-thumbs-up" style="color:#2d88ff"></i>', l: "أعجبني" },
+      { k: "love", e: '<i class="fa-solid fa-heart" style="color:#f33e58"></i>', l: "أحببته" },
+      { k: "haha", e: '<i class="fa-solid fa-face-laugh-squint" style="color:#f7b125"></i>', l: "هاها" },
+      { k: "wow", e: '<i class="fa-solid fa-face-surprise" style="color:#f7b125"></i>', l: "واو" },
+      { k: "sad", e: '<i class="fa-solid fa-face-sad-tear" style="color:#f7b125"></i>', l: "أحزنني" },
+      { k: "angry", e: '<i class="fa-solid fa-face-angry" style="color:#e9710f"></i>', l: "أغضبني" }
     ];
 
     function getMyReactions() {
@@ -1372,7 +1488,7 @@
           .slice(0, 3)
           .forEach(r => {
             const sp = document.createElement("span");
-            sp.textContent = r.e;
+            sp.innerHTML = r.e;
             sum.appendChild(sp);
           });
         const n = document.createElement("span");
@@ -1386,7 +1502,7 @@
       const btn = art.querySelector(".post-react");
       const cur = REACTIONS.find(r => r.k === mine);
       const ic = document.createElement("span");
-      ic.textContent = cur ? cur.e : "👍";
+      ic.innerHTML = cur ? cur.e : '<i class="fa-regular fa-thumbs-up"></i>';
       const lb = document.createElement("span");
       lb.textContent = cur ? cur.l : "أعجبني";
       btn.append(ic, lb);
@@ -1396,7 +1512,7 @@
       REACTIONS.forEach(r => {
         const b = document.createElement("button");
         b.type = "button";
-        b.textContent = r.e;
+        b.innerHTML = r.e;
         b.title = r.l;
         b.className = "text-xl px-1 hover:scale-125 transition";
         b.addEventListener("click", (ev) => {
@@ -1469,7 +1585,7 @@
     }
 
     window.sharePinnedPost = function () {
-      sharePost({ text: "أول رسالة بدأت حكايتنا بجدعنة وهزار وفضلت ذكرى مميزة على طول 💙" });
+      sharePost({ text: "أول رسالة بدأت حكايتنا بجدعنة وهزار وفضلت ذكرى مميزة على طول" });
     };
 
     function compressImage(file, maxSide = 900, quality = 0.72) {
@@ -1671,11 +1787,11 @@
   <script>
     (function () {
       const stages = [
-        { btn: "دوسي 😂", sub: "إيه ده بطيئة أوي كده ليه؟" },
-        { btn: "انجزي دوسي 🏃‍♂️", sub: "لسه برضو؟ ركزي شوية!" },
-        { btn: "طب مش فاتح 😜", sub: "خلاص مش لاعب.. جربي تاني" },
-        { btn: "خلاص دوسي بجد 🙈", sub: "المرة دي بجد مش ههرب" },
-        { btn: "بجد آخر مرة 🧡", sub: "يلا دوسي عشان نفتح بقى!" }
+        { btn: "دوسي", sub: "إيه ده بطيئة أوي كده ليه؟" },
+        { btn: "انجزي دوسي", sub: "لسه برضو؟ ركزي شوية!" },
+        { btn: "طب مش فاتح", sub: "خلاص مش لاعب.. جربي تاني" },
+        { btn: "خلاص دوسي بجد", sub: "المرة دي بجد مش ههرب" },
+        { btn: "بجد آخر مرة", sub: "يلا دوسي عشان نفتح بقى!" }
       ];
 
       let step = 0;
@@ -1712,9 +1828,11 @@
 
           btn.style.transform = `translate(${offsetX}px, ${offsetY}px) rotate(${rotate}deg)`;
           step++;
+          document.querySelectorAll(".splash-dot").forEach((d, i) => d.classList.toggle("on", i < step));
         } else {
           btn.style.transform = "translate(0px, 0px) scale(1.05)";
-          btn.textContent = "أهلاً بيكي يا ست الكل ✨";
+          btn.textContent = "أهلاً بيكي يا ست الكل";
+          if (window.startSongSilently) window.startSongSilently();
           setTimeout(hideSplashNow, 350);
         }
       };
@@ -1844,6 +1962,28 @@
     const audioBar = document.getElementById("audioBar");
     let isPlaying = false;
 
+    // تطبيق إعدادات الأغنية (SONG_CONFIG)
+    (function () {
+      const cfg = window.SONG_CONFIG || {};
+      if (cfg.src) bgAudio.src = cfg.src;
+      if (cfg.title) songTitle.textContent = cfg.title;
+      if (cfg.artist) songStatus.textContent = cfg.artist;
+      bgAudio.addEventListener("error", () => {
+        songStatus.textContent = "مكان الأغنية.. لسه متضافتش";
+      });
+    })();
+
+    // تشغيل الأغنية تلقائياً أول ما توفي تفتح الصفحة (بدون رسائل خطأ)
+    window.startSongSilently = function () {
+      bgAudio.play().then(() => {
+        isPlaying = true;
+        playIcon.className = "fa-solid fa-pause";
+        songStatus.textContent = "تعمل الآن في الخلفية";
+        songStatus.classList.replace("text-neutral-400", "text-neonOrange");
+        audioBar.classList.add("is-playing");
+      }).catch(() => {});
+    };
+
     function toggleAudio() {
       if (!isPlaying) {
         bgAudio.play().then(() => {
@@ -1853,7 +1993,7 @@
           songStatus.classList.replace("text-neutral-400", "text-neonOrange");
           audioBar.classList.add("is-playing");
         }).catch(() => {
-          showToast("ضعي ملف song.mp3 بجانب الصفحة أو اختاري أغنية من المجلد");
+          showToast("الأغنية لسه متضافتش.. حطي الملف وغيّري اسمه في SONG_CONFIG");
         });
       } else {
         bgAudio.pause();
@@ -1879,6 +2019,71 @@
         showToast("تم تشغيل الأغنية");
       });
     }
+
+
+    /* ===== أفكار إضافية ===== */
+    // رسايل اليوم: عدّليها زي ما تحبي (بتتغير كل يوم لوحدها)
+    const DAILY_NOTES = [
+      "وجودك في حياتي بيفرق كتير، حتى لو مقلتهاش كل يوم.",
+      "أحلى حاجة في اليوم إنك موجودة، تسمعي وتضحكي.",
+      "مهما اتغيرت الظروف، جدعنتك فاضلة ثابتة.",
+      "لو يوم حسيتي إنك لوحدك، افتكري إن في حد ضهرك.",
+      "الصحوبية الحقيقية مش بتتقاس بالأيام، بتتقاس بالمواقف.",
+      "ضحكتك بتصلّح أسوأ يوم.",
+      "شكراً إنك إنتي، بكل تفاصيلك."
+    ];
+    (function () {
+      const days = Math.max(0, Math.floor((Date.now() - START_DATE) / 86400000));
+      const note = document.getElementById("dailyNote");
+      if (note) note.textContent = DAILY_NOTES[days % DAILY_NOTES.length];
+
+      const marks = [7, 30, 50, 100, 150, 200, 300, 365, 500, 730, 1000, 1500, 2000];
+      const next = marks.find(m => m > days) || (Math.floor(days / 500) + 1) * 500;
+      const prev = [0, ...marks].filter(m => m <= days).pop() || 0;
+      const pct = Math.min(100, Math.round(((days - prev) / (next - prev)) * 100));
+      document.getElementById("msTitle").textContent = "المحطة الجاية: " + next + " يوم صحوبية";
+      document.getElementById("msSub").textContent = "عدّينا " + days + " يوم، وباقي " + (next - days) + " يوم";
+      document.getElementById("msPct").textContent = pct + "%";
+      setTimeout(() => { document.getElementById("msBar").style.width = pct + "%"; }, 400);
+    })();
+
+    // اختيار نوع الرسالة بالشرائح + عدّاد الحروف
+    document.querySelectorAll(".mood-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".mood-chip").forEach(c => c.classList.remove("on"));
+        chip.classList.add("on");
+        document.getElementById("msgMood").value = chip.dataset.v;
+      });
+    });
+    (function () {
+      const ta = document.getElementById("secretMsgInput");
+      const ct = document.getElementById("msgCount");
+      if (ta && ct) ta.addEventListener("input", () => { ct.textContent = ta.value.length + " حرف"; });
+    })();
+
+    // قلوب بتطلع لما تدوسي على زرار الدعوة
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest(".prayer-pulse");
+      if (!b) return;
+      const r = b.getBoundingClientRect();
+      for (let i = 0; i < 7; i++) {
+        const h = document.createElement("span");
+        h.className = "burst-heart";
+        h.style.left = (r.left + r.width / 2 - 11 + (Math.random() * 60 - 30)) + "px";
+        h.style.top = (r.top + 4) + "px";
+        h.style.setProperty("--dx", (Math.random() * 80 - 40) + "px");
+        h.style.animationDelay = (i * 0.06) + "s";
+        h.innerHTML = '<svg viewBox="0 0 24 24" fill="' + (i % 2 ? "#FF7EB6" : "#FFB86B") + '"><path d="M12 21s-7.5-4.6-9.5-9.3C1.1 8.3 3 5 6.3 5c2 0 3.5 1.1 5.7 3.4C14.2 6.1 15.7 5 17.7 5 21 5 22.900 8.300 21.500 11.700 19.500 16.400 12 21 12 21z"/></svg>';
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 1500);
+      }
+    });
+
+    // شريط تقدم الأغنية
+    bgAudio.addEventListener("timeupdate", () => {
+      const bar = document.getElementById("audioProg");
+      if (bar && bgAudio.duration) bar.style.width = (bgAudio.currentTime / bgAudio.duration * 100) + "%";
+    });
 
     function showToast(msg) {
       const box = document.getElementById("toastBox");
